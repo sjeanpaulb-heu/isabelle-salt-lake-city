@@ -1,0 +1,2618 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Isabelle · Salt Lake City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap">
+<style>
+/* Isabelle identity (base theme from the Fluency Blocks template): lagoon green + hibiscus on soft paper. Layout: one 720px column, a boarding-pass ticket for the day, numbered section cards. */
+:root{--paper:#f4f6f1;--card:#ffffff;--ink:#14302a;--muted:#4a5f59;--leaf:#1b6452;--leaf-soft:#e1efe8;--hib:#a3255a;--hib-soft:#f9e6ee;--line:#c9d6cf;--ok:#17683a;--ok-soft:#e3f4e8;--no:#9c261d;--no-soft:#fbe7e4;--warn:#6f4a00;--warn-soft:#fbf1d6;--display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:8px 12px;z-index:10}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:3px solid var(--hib);outline-offset:2px;border-radius:4px}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+p{margin:0}
+a{color:var(--leaf)}
+.top{padding:20px 0 12px}
+.brand{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.top h1{font-size:30px;margin-top:6px}
+.goal{margin-top:10px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--hib);border-radius:10px;padding:12px 14px;display:grid;gap:8px}
+.goal b{color:var(--hib)}
+.method{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.method li,.chip{display:inline-block;font-size:13px;line-height:1.3;padding:3px 9px;border-radius:999px;background:var(--leaf-soft);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
+.chip.warn{background:var(--warn-soft);color:var(--warn);border-color:#e3cf95}
+.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.tabs button{flex:0 0 auto;font:inherit;font-size:15px;padding:8px 12px;min-height:44px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-current="page"]{background:var(--leaf);color:#fff}
+.tabs button:hover{border-color:var(--leaf)}
+main{padding:18px 0 40px;display:grid;gap:16px}
+.ticket{display:grid;grid-template-columns:auto 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stub{background:var(--leaf);color:#fff;padding:14px 16px;display:grid;align-content:center;justify-items:center;border-right:3px dashed var(--paper);min-width:104px}
+.stub .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.stub .big{font-family:var(--display);font-size:44px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.stub .of{font-size:13px}
+.pass{padding:14px 16px;display:grid;gap:6px;min-width:0}
+.pass h2{font-size:24px}
+.pass .meta{display:flex;flex-wrap:wrap;gap:6px}
+.why{background:var(--hib-soft);border:1px solid #ebc3d3;border-radius:10px;padding:12px 14px}
+.why b{color:var(--hib)}
+.act,.panel,.finish,.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;min-width:0}
+.act-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.num{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700}
+.act-h h3{font-size:20px;flex:1 1 auto;min-width:0}
+.action{background:var(--leaf-soft);border-radius:8px;padding:8px 12px}
+.small{font-size:14.5px;color:var(--muted)}
+.synth,.human{font-size:14.5px;padding:6px 10px;border-radius:8px;border:1px dashed var(--line);color:var(--muted)}
+.human{border-color:var(--hib);color:var(--hib)}
+ol,ul{margin:0;padding-left:22px}
+.phr,.pairs,.lines{list-style:none;padding:0;display:grid;gap:8px}
+.phr li,.pairs li{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.phr .en,.lines .en{font-weight:700;font-size:18px}
+.pairs li{justify-content:flex-start}
+.pairs .sign{color:var(--hib);font-weight:700}
+.pairs.cover .cov{filter:blur(7px);cursor:pointer}
+.pairs.cover .cov.show{filter:none}
+.lines li{display:grid;gap:6px;padding:10px;border:1px solid var(--line);border-left:5px solid var(--hib);border-radius:8px}
+.ref{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--hib)}
+.ticks{display:flex;gap:14px;flex-wrap:wrap}
+.tick{display:inline-flex;align-items:center;gap:8px;min-height:36px}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--leaf);flex:0 0 auto}
+.btn,.say{font:inherit;font-size:16px;min-height:44px;padding:9px 16px;border-radius:9px;border:2px solid var(--leaf);background:var(--leaf);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover,.say:hover{background:#134b3d;border-color:#134b3d}
+.btn.ghost,.say{background:var(--card);color:var(--leaf)}
+.btn.ghost:hover,.say:hover{background:var(--leaf-soft);color:var(--ink)}
+.btn.sm,.say{min-height:40px;padding:6px 12px;font-size:15px}
+.btn.big{font-size:18px;padding:12px 20px}
+.btn.hib{background:var(--hib);border-color:var(--hib)}
+.btn.hib:hover{background:#7f1b45;border-color:#7f1b45}
+.rec{display:grid;gap:8px;justify-items:start;padding:12px;border-radius:10px;background:var(--paper);border:1px solid var(--line)}
+.note{color:var(--warn);background:var(--warn-soft);padding:6px 10px;border-radius:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px;margin:0;min-width:0}
+.q legend,.q>label{font-weight:700;padding:0 4px}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:8px;border-radius:8px;cursor:pointer}
+.opt:hover{background:var(--leaf-soft)}
+.opt input{margin-top:3px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text],textarea{font:inherit;font-size:17px;color:var(--ink);background:#fff;border:2px solid #7d928b;border-radius:8px;padding:9px 11px;width:100%;min-width:0}
+.row input[type=text]{flex:1 1 220px;width:auto}
+textarea{resize:vertical}
+.fb{font-weight:700;min-height:1.2em}
+.fb .ok{color:var(--ok);background:var(--ok-soft);padding:4px 9px;border-radius:6px;display:inline-block}
+.fb .no{color:var(--no);background:var(--no-soft);padding:4px 9px;border-radius:6px;display:inline-block}
+.fix{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px}
+.fix.extra{border-color:#e3cf95;background:#fffdf6}
+.fix .q{border:0;padding:0}
+.rule,.explain{background:var(--leaf-soft);border-left:5px solid var(--leaf);padding:8px 12px;border-radius:6px}
+.wrong .tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:var(--no-soft);color:var(--no);padding:2px 7px;border-radius:5px;margin-right:6px}
+.drill{display:grid;gap:10px;border-top:2px dashed var(--line);padding-top:14px}
+.drill h4{font-size:18px}
+.task{font-size:18px;font-weight:700}
+.task.stretch{font-weight:400;background:var(--warn-soft);padding:8px 12px;border-radius:8px}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+details>summary{cursor:pointer;font-weight:700;color:var(--leaf);min-height:28px}
+details[open]>summary{margin-bottom:8px}
+details.fr{background:#fbfbf8}
+details.fr>summary{color:var(--hib)}
+.selfcheck{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:4px;margin:0}
+.selfcheck legend{font-weight:700;padding:0 4px}
+.rate{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+.rate span{font-weight:700}
+.rate button{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.rate button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.hw{background:var(--warn-soft);border-radius:8px;padding:10px 12px}
+.finish{border:2px solid var(--leaf)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:2px}
+.tile .n{font-family:var(--display);font-size:32px;font-weight:700;color:var(--leaf);font-variant-numeric:tabular-nums;line-height:1.1}
+.tile .l{font-size:14px;color:var(--muted)}
+.track{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;list-style:none;padding:0}
+.track li{height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.track li.done{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.track li.next{border:2px solid var(--hib);color:var(--hib);font-weight:700}
+.tablebox{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.mlist{list-style:none;padding:0;display:grid;gap:6px}
+.mlist li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.st-fixed{background:var(--ok-soft);color:var(--ok);border-color:#b7dcc3}
+.st-work{background:var(--warn-soft);color:var(--warn);border-color:#e3cf95}
+.daylist{display:grid;gap:10px}
+.daycard{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.daycard .num{width:38px;height:38px}
+.daycard .body{display:grid;gap:6px;min-width:0;justify-items:start}
+.daycard h3{font-size:19px}
+.export{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:14px;color:var(--muted)}
+@media (max-width:480px){body{font-size:16.5px}.top h1{font-size:26px}.stub{min-width:86px;padding:12px 10px}.stub .big{font-size:36px}.tiles{grid-template-columns:1fr}.track{grid-template-columns:repeat(6,1fr)}}
+@media print{.tabs,.skip,.btn,.say,.rate,.noprint{display:none!important}body{background:#fff;font-size:12pt}.act,.panel,.finish,.card,.ticket,.q,.fix{break-inside:avoid;border-color:#888}.stub{background:#fff;color:#000;border-right:2px dashed #888}.num{background:#fff;color:#000;border:1px solid #000}a{color:#000}}
+</style>
+</head>
+<body id="artifacts-component-root-html">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap">
+<div class="brand"><span>Fluency Blocks · Daily practice</span><span id="today-date"></span></div>
+<h1 id="page-title">Isabelle, your 20 minutes a day</h1>
+<div class="goal" id="goal"></div>
+</div>
+</header>
+<nav class="tabs" aria-label="Sections of the page">
+<div class="wrap">
+<button type="button" data-view="today">Today</button>
+<button type="button" data-view="days">All 12 days</button>
+<button type="button" data-view="progress">My progress</button>
+<button type="button" data-view="adapt">How this adapts</button>
+<button type="button" data-view="version">Version and changes</button>
+</div>
+</nav>
+<div class="wrap">
+<main id="main" tabindex="-1">
+<noscript><p class="card">This page needs JavaScript. Open it in Chrome, Edge or Safari.</p></noscript>
+</main>
+</div>
+<footer>
+<div class="wrap" id="footer"></div>
+</footer>
+<script>
+/* =====================================================================
+   HAWA · DATA BLOCK · STEPHEN EDITS HERE, NOTHING ELSE
+   1. profile      who Isabelle is and her goal
+   2. version      date + changelog (add a line each time you change something)
+   3. adapt        the numbers behind the "How this adapts" rule
+   4. recordings   real human recordings only (page URL, no mp3, no time ranges)
+   5. mistakes     Isabelle's recorded mistakes (the bank)
+   6. days         the 12 days. To add a day: copy one day object, change the text.
+   In every multiple-choice question the FIRST option is the correct one.
+   The page mixes the options on screen.
+   ===================================================================== */
+const DATA = {
+  "storageKey": "fb_isabelle_slc_v1",
+  "email": "stephen.b.lecercledeslangues@gmail.com",
+  "profile": {
+    "name": "Isabelle",
+    "level": "A2",
+    "goal": "Travel English for your 10 days in Salt Lake City: the airport, the hotel, restaurants, shops, small talk, and family time with your daughter.",
+    "now": "The practical phrases for each day of the trip, polite requests, and your recorded mistakes from your cahiers.",
+    "weak": "Present simple for habits (I talk, I go to bed), don't + verb without -s, fixed expressions (in bed, in good shape), capital letters (Friday, I).",
+    "goalFr": "Votre objectif : l'anglais pratique pour vos 10 jours à Salt Lake City : l'aéroport, l'hôtel, les restaurants, les magasins, la conversation, et du temps en famille. En ce moment : les phrases utiles pour chaque jour du voyage, les demandes polies, et vos erreurs notées dans vos cahiers.",
+    "method": [
+      "Essential phrases",
+      "Listening",
+      "Shadowing",
+      "Personalised learning",
+      "Adaptation"
+    ],
+    "classMethod": "Camera off: to train your ear, like on the phone. Camera on: for pronunciation, we see the mouth. 1 hour = 10 to 15 minutes of free conversation, about 30 minutes of lesson, about 15 minutes of review.",
+    "classMethodFr": "Caméra coupée : pour entraîner ton oreille, comme au téléphone. Caméra allumée : pour la prononciation, on voit la bouche. 1 heure = 10 à 15 minutes de conversation libre, environ 30 minutes de leçon, environ 15 minutes de révision."
+  },
+  "version": {
+    "number": "1.0",
+    "date": "9 Dec 2026",
+    "changes": [
+      "9 Dec 2026 · v1.0 · Special travel edition for Isabelle's 10-day trip to Salt Lake City (departure Saturday 12 Dec), at Stephen's request.",
+      "9 Dec 2026 · 12 days written: airport (Day 1), arrival (2), hotel (3), restaurant (4), shopping (5), small talk (6), winter weather (7), directions (8), changing plans (9), health (10), driving (11), goodbyes (12).",
+      "9 Dec 2026 · Every mistakes-bank item comes from Isabelle's own cahier reprise sections and her practice exports. All recordings are real British Council LearnEnglish listenings."
+    ],
+    "toLink": []
+  },
+  "adapt": {
+    "repeatHard": 3,
+    "repeatErrors": 6,
+    "drillErrors": 3,
+    "upEasy": 4,
+    "upErrors": 1
+  },
+  "adaptLines": [
+    "Repeat: 3 or more sections rated Hard, or 6 or more errors. You do the same day again.",
+    "Extra drill: 1 or 2 sections rated Hard, or 3 to 5 errors. You go to the next day, and your missed mistakes come back in section 6.",
+    "Move up: 4 or more sections rated Easy, and 0 or 1 error. You go to the next day with one stretch question. In all other cases, you go to the next day."
+  ],
+  "fr": {
+    "phrases": "Appuie sur Listen, écoute, puis dis chaque phrase à voix haute, deux fois. C'est une voix de synthèse, pas une vraie personne. Traductions :",
+    "listening": "Ouvre l'enregistrement dans un nouvel onglet et écoute tout. Première écoute sans le texte : réponds à la question générale. Deuxième écoute : dis ta réponse à voix haute, choisis, puis clique sur Check.",
+    "shadow": "Ici, voix humaine uniquement. Trouve la phrase dans l'enregistrement : le numéro de ligne suit la transcription de la page. Echo : écoute, mets sur pause, répète mot pour mot, deux fois. Shadowing : relance et parle en même temps que la voix. Coche quand c'est fait.",
+    "dictation": "Voix de synthèse. Écoute la phrase, écris-la, puis clique sur Check. Tu peux réécouter. Attention aux majuscules (English, Monday).",
+    "pairs": "Lis chaque paire à voix haute. Le signe = veut dire même sens. La flèche veut dire même famille de mots. Clique sur Test me pour cacher la deuxième colonne et retrouver le mot.",
+    "mistakes": "Ce sont tes vraies erreurs, notées dans tes cahiers. Lis la règle, puis écris la phrase corrigée en entier. Règles :",
+    "speaking": "Lis d'abord la règle. Ensuite parle à voix haute, sans lire. Puis écris 3 phrases et coche l'auto-évaluation.",
+    "adapt": "Après chaque section, dis si c'était facile, juste bien ou difficile. À la fin du jour, la page compte tes réponses « difficile » et tes erreurs. Beaucoup de difficile ou d'erreurs : tu refais le même jour. Un peu : tu passes au jour suivant avec un exercice en plus sur tes erreurs. Très facile : tu passes au jour suivant avec une question en plus. Une question sans réponse compte comme une erreur."
+  },
+  "recordings": {
+    "facts": {
+      "title": "Facts and figures",
+      "level": "A2",
+      "source": "British Council LearnEnglish, Listening A2. A short talk about the Panama Canal",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/listening/a2/facts-figures"
+    },
+    "message": {
+      "title": "Leaving a message",
+      "level": "A2",
+      "source": "British Council LearnEnglish, Listening A2. A phone call",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/listening/a2/leaving-message"
+    },
+    "meetingtime": {
+      "title": "Changing a meeting time",
+      "level": "A2",
+      "source": "British Council LearnEnglish, Listening A2. Two colleagues move a meeting",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/listening/a2/changing-meeting-time"
+    },
+    "party": {
+      "title": "An invitation to a party",
+      "level": "A2",
+      "source": "British Council LearnEnglish, Listening A2. Two phone messages",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/listening/a2/invitation-party"
+    },
+    "customer": {
+      "title": "A phone call from a customer",
+      "level": "B1",
+      "source": "British Council LearnEnglish, Listening B1. A customer asks for longer payment terms",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/listening/b1/phone-call-customer"
+    },
+    "friend": {
+      "title": "Meeting an old friend",
+      "level": "B1",
+      "source": "British Council LearnEnglish, Listening B1. Two old friends",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/listening/b1/meeting-old-friend"
+    },
+    "weather": {
+      "title": "A weather forecast",
+      "level": "B1",
+      "source": "British Council LearnEnglish, Listening B1. One presenter",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/listening/b1/weather-forecast"
+    },
+    "explain": {
+      "title": "Understanding an explanation",
+      "level": "A2",
+      "source": "British Council LearnEnglish, Listening A2. A student asks about Fibonacci numbers",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/listening/a2/understanding-explanation"
+    },
+    "plans": {
+      "title": "Changing plans",
+      "level": "A2",
+      "source": "British Council LearnEnglish, Listening A2. Two friends",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/listening/a2/changing-plans"
+    },
+    "chemist": {
+      "title": "At the chemist",
+      "level": "B1",
+      "source": "British Council LearnEnglish, Listening B1. A customer buys something for a sore throat",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/listening/b1/chemist"
+    },
+    "late": {
+      "title": "Arriving late to class",
+      "level": "B1",
+      "source": "British Council LearnEnglish, Listening B1. Two students",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/listening/b1/arriving-late-class"
+    },
+    "series": {
+      "title": "Chatting about a series",
+      "level": "B1",
+      "source": "British Council LearnEnglish, Listening B1. Two friends",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/listening/b1/chatting-about-series"
+    }
+  },
+  "mistakes": {
+    "m1": {
+      "label": "habits: present simple",
+      "wrong": "I'm talking to my colleagues about work.",
+      "right": [
+        "I talk to my colleagues about work."
+      ],
+      "rule": "For a habit, use the present simple: I talk, not I am talking. And: talk to somebody about something.",
+      "fr": "Une habitude = présent simple : I talk. Et : talk to + personne + about + sujet."
+    },
+    "m2": {
+      "label": "don't + verb",
+      "wrong": "Dogs do not understands words.",
+      "right": [
+        "Dogs don't understand words.",
+        "Dogs do not understand words."
+      ],
+      "rule": "After don't / do not, the verb takes no -s: dogs don't understand.",
+      "fr": "Après don't / do not, pas de -s : dogs don't understand."
+    },
+    "m3": {
+      "label": "habits: go to bed",
+      "wrong": "I'm going to bed at eleven every night.",
+      "right": [
+        "I go to bed at eleven every night.",
+        "I go to bed at eleven."
+      ],
+      "rule": "For a habit, use the present simple: I go to bed at eleven. 'I'm going to bed' means right now, or a plan.",
+      "fr": "Habitude = présent simple : I go to bed at eleven. « I'm going to bed » = maintenant, ou un projet."
+    },
+    "m4": {
+      "label": "in bed",
+      "wrong": "I read in my bed.",
+      "right": [
+        "I read in bed."
+      ],
+      "rule": "Say: in bed, without 'my'. The same idea: in hospital, at home.",
+      "fr": "On dit « in bed », sans « my ». Même idée : in hospital, at home."
+    },
+    "m5": {
+      "label": "in good shape",
+      "wrong": "I'm in good form.",
+      "right": [
+        "I feel in good shape.",
+        "I'm in good shape.",
+        "I am in good shape."
+      ],
+      "rule": "English says 'in good shape', not 'in good form'.",
+      "fr": "En anglais : « in good shape », pas « in good form »."
+    },
+    "m6": {
+      "label": "capital letters: days",
+      "wrong": "I can't go on friday.",
+      "right": [
+        "I can't go on Friday."
+      ],
+      "rule": "Days always take a capital letter: Friday, Monday, Saturday.",
+      "fr": "Les jours prennent toujours une majuscule : Friday, Monday, Saturday."
+    },
+    "m7": {
+      "label": "capital letter: I",
+      "wrong": "I'm sorry, i forgot.",
+      "right": [
+        "I'm sorry, I forgot."
+      ],
+      "rule": "'I' always takes a capital letter, everywhere in the sentence.",
+      "fr": "« I » prend toujours une majuscule, partout dans la phrase."
+    }
+  },
+  "days": [
+    {
+      "n": 1,
+      "title": "At the airport",
+      "tense": "Travel English · check-in and security",
+      "why": "You fly to Salt Lake City on Saturday. Day 1 starts at the airport: checking in, security, and flight numbers and times.",
+      "explain": "At the airport: check in your suitcase, go through security, find your gate. Times: 'nine forty-five' = 9:45. 'Boarding starts at...' = l'embarquement commence à...",
+      "frTask": "Tâche : présentez votre voyage à voix haute. Où allez-vous, combien de temps, chez qui ? Une minute.",
+      "phrases": [
+        [
+          "Where do I check in for my flight to Salt Lake City?",
+          "Où est-ce que j'enregistre mes bagages pour mon vol pour Salt Lake City ?"
+        ],
+        [
+          "I have one suitcase to check in.",
+          "J'ai une valise à enregistrer."
+        ],
+        [
+          "Is my flight on time?",
+          "Est-ce que mon vol est à l'heure ?"
+        ],
+        [
+          "Boarding starts at nine forty-five.",
+          "L'embarquement commence à neuf heures quarante-cinq."
+        ],
+        [
+          "Could I have a window seat, please?",
+          "Pourrais-je avoir un siège côté hublot, s'il vous plaît ?"
+        ],
+        [
+          "a window seat · an aisle seat",
+          "un siège côté hublot · un siège côté couloir"
+        ]
+      ],
+      "dictation": [
+        "I have one suitcase to check in.",
+        "Is my flight on time?",
+        "Boarding starts at nine forty-five."
+      ],
+      "pairs": [
+        [
+          "a flight",
+          "=",
+          "a journey by plane"
+        ],
+        [
+          "luggage",
+          "=",
+          "baggage"
+        ],
+        [
+          "on time",
+          "=",
+          "not late"
+        ],
+        [
+          "to board",
+          "→",
+          "boarding"
+        ],
+        [
+          "a return ticket",
+          "=",
+          "a round trip (US)"
+        ]
+      ],
+      "mistakes": [
+        {
+          "m": "m1",
+          "wrong": "I'm talking to my colleagues about work.",
+          "right": [
+            "I talk to my colleagues about work."
+          ]
+        },
+        {
+          "m": "m2",
+          "wrong": "Dogs do not understands words.",
+          "right": [
+            "Dogs don't understand words.",
+            "Dogs do not understand words."
+          ]
+        },
+        {
+          "m": "m3",
+          "wrong": "I'm going to bed at eleven every night.",
+          "right": [
+            "I go to bed at eleven every night.",
+            "I go to bed at eleven."
+          ]
+        }
+      ],
+      "speaking": {
+        "task": "Talk about your trip on Saturday: where you fly, how long you stay, and who you visit. Speak for 1 minute.",
+        "model": "On Saturday I fly to Salt Lake City. I stay for ten days. I visit my daughter, and I have two working days, then my holiday starts.",
+        "checks": [
+          "I said where I fly and how long I stay.",
+          "I used the present simple for my trip facts.",
+          "I spoke for one minute."
+        ],
+        "stretch": "Say what you pack for a cold, snowy city."
+      },
+      "homework": "Section 3 (Shadowing). Say the 3 lines again with the recording, once each. 3 minutes.",
+      "listening": {
+        "rec": "facts",
+        "gist": {
+          "q": "What is the talk about?",
+          "a": "The Panama Canal: what it is, its history, and the ships that use it."
+        },
+        "questions": [
+          {
+            "q": "How long is the canal?",
+            "options": [
+              "82 kilometres.",
+              "15,000 kilometres.",
+              "40,000 kilometres."
+            ],
+            "proof": "Paragraph 2: it is only 82 kilometres long."
+          },
+          {
+            "q": "How long does it take to cross the canal?",
+            "options": [
+              "Around 8 to 10 hours.",
+              "Around 82 hours.",
+              "Around 2 days."
+            ],
+            "proof": "Paragraph 2: it takes around 8 to 10 hours."
+          },
+          {
+            "q": "How many ships come through the canal every year?",
+            "options": [
+              "Around 40,000.",
+              "Around 25,000.",
+              "Around 15,000."
+            ],
+            "proof": "Paragraph 4: every year, around 40,000 ships come through."
+          }
+        ]
+      },
+      "shadow": {
+        "rec": "facts",
+        "lines": [
+          {
+            "ref": "Paragraph 2",
+            "text": "It is only 82 kilometres long."
+          },
+          {
+            "ref": "Paragraph 2",
+            "text": "It takes around 8 to 10 hours to cross the canal."
+          },
+          {
+            "ref": "Paragraph 4",
+            "text": "Every year, around 40,000 ships come through the canal."
+          }
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "title": "Arrival and first calls",
+      "tense": "Travel English · arrival, messages",
+      "why": "Day 2: you land. Passport control, the baggage claim, and a message to your daughter.",
+      "explain": "On arrival: passport control, then the baggage claim for your suitcase. A voicemail message: 'It's Isabelle. Call me back when you can.'",
+      "frTask": "Tâche : laissez un message à votre fille à voix haute : vous êtes arrivée, tout va bien. 30 secondes.",
+      "phrases": [
+        [
+          "I'm here to visit my daughter.",
+          "Je suis ici pour rendre visite à ma fille."
+        ],
+        [
+          "I'm staying for ten days.",
+          "Je reste dix jours."
+        ],
+        [
+          "Excuse me, where is the baggage claim?",
+          "Excusez-moi, où est la zone de livraison des bagages ?"
+        ],
+        [
+          "It's Isabelle. Call me back when you can.",
+          "C'est Isabelle. Rappelez-moi quand vous pouvez."
+        ],
+        [
+          "My flight was fine, no problems.",
+          "Mon vol s'est bien passé, pas de problèmes."
+        ],
+        [
+          "baggage claim · passport control",
+          "livraison des bagages · contrôle des passeports"
+        ]
+      ],
+      "dictation": [
+        "I'm staying for ten days.",
+        "Call me back when you can.",
+        "Where is the baggage claim?"
+      ],
+      "pairs": [
+        [
+          "to land",
+          "→",
+          "the landing"
+        ],
+        [
+          "a stay",
+          "→",
+          "to stay"
+        ],
+        [
+          "to arrive",
+          "→",
+          "the arrival"
+        ],
+        [
+          "call me back",
+          "=",
+          "phone me again later"
+        ],
+        [
+          "delayed",
+          "=",
+          "late"
+        ]
+      ],
+      "mistakes": [
+        {
+          "m": "m4",
+          "wrong": "I read in my bed.",
+          "right": [
+            "I read in bed."
+          ]
+        },
+        {
+          "m": "m5",
+          "wrong": "I'm in good form.",
+          "right": [
+            "I feel in good shape.",
+            "I'm in good shape.",
+            "I am in good shape."
+          ]
+        },
+        {
+          "m": "m6",
+          "wrong": "I can't go on friday.",
+          "right": [
+            "I can't go on Friday."
+          ]
+        }
+      ],
+      "speaking": {
+        "task": "Leave a voicemail for your daughter: you arrived, your flight was fine, you are on your way to the hotel. Speak for 30 seconds.",
+        "model": "Hello, it's Mum. I arrived in Salt Lake City. The flight was fine. I am on my way to the hotel now. Call me back when you can. See you soon!",
+        "checks": [
+          "I said who is calling.",
+          "I gave my news in short sentences.",
+          "I asked her to call me back."
+        ],
+        "stretch": "Add: what the weather is like at the airport."
+      },
+      "homework": "Section 1. Say the 6 phrases again, aloud, twice. 3 minutes.",
+      "listening": {
+        "rec": "message",
+        "gist": {
+          "q": "Why is Peter calling?",
+          "a": "He wants to speak to Maria Fernandez about the PXO project. She is out, so he leaves a message."
+        },
+        "questions": [
+          {
+            "q": "Where is Maria?",
+            "options": [
+              "On her lunch break.",
+              "In a meeting.",
+              "On holiday."
+            ],
+            "proof": "Line 3: she's on her lunch break."
+          },
+          {
+            "q": "What is Peter's phone number?",
+            "options": [
+              "07460 990188",
+              "07460 290128",
+              "07640 990188"
+            ],
+            "proof": "Line 8: 0-7-4-6-0 9-9-0-1-8-8. Jane's first try (line 7) was wrong."
+          },
+          {
+            "q": "What does Peter need?",
+            "options": [
+              "The new project figures.",
+              "A new phone.",
+              "A meeting room."
+            ],
+            "proof": "Line 10: I need the new project figures."
+          }
+        ]
+      },
+      "shadow": {
+        "rec": "message",
+        "lines": [
+          {
+            "ref": "Line 3",
+            "text": "No, I'm sorry. She's not in the office at the moment. She's on her lunch break."
+          },
+          {
+            "ref": "Line 4",
+            "text": "Oh. Could you take a message, please? Could you tell her that Peter Griffin called?"
+          },
+          {
+            "ref": "From line 11",
+            "text": "I'll give her your message when she comes back to the office."
+          }
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "title": "At the hotel",
+      "tense": "Travel English · checking in, polite requests",
+      "why": "Day 3: the hotel. Checking in and asking for what you need, politely, with 'Could I have...?'",
+      "explain": "Polite requests: Could I have...? Could you tell me...? 'I have a reservation under Rausin.' = une réservation au nom de Rausin.",
+      "frTask": "Tâche : imaginez votre arrivée à l'hôtel. Dites trois demandes polies à voix haute. Une minute.",
+      "phrases": [
+        [
+          "I have a reservation under Rausin.",
+          "J'ai une réservation au nom de Rausin."
+        ],
+        [
+          "Could I have a quiet room, please?",
+          "Pourrais-je avoir une chambre calme, s'il vous plaît ?"
+        ],
+        [
+          "What time is breakfast?",
+          "À quelle heure est le petit-déjeuner ?"
+        ],
+        [
+          "Is the Wi-Fi free?",
+          "Le Wi-Fi est-il gratuit ?"
+        ],
+        [
+          "Could I have an extra towel, please?",
+          "Pourrais-je avoir une serviette de plus, s'il vous plaît ?"
+        ],
+        [
+          "to check in · to check out",
+          "s'enregistrer à l'arrivée · régler sa note au départ"
+        ]
+      ],
+      "dictation": [
+        "I have a reservation under Rausin.",
+        "What time is breakfast?",
+        "Could I have an extra towel, please?"
+      ],
+      "pairs": [
+        [
+          "a reservation",
+          "=",
+          "a booking"
+        ],
+        [
+          "a room",
+          "→",
+          "a double room"
+        ],
+        [
+          "quiet",
+          "=",
+          "calm"
+        ],
+        [
+          "free",
+          "=",
+          "with no charge"
+        ],
+        [
+          "an extra towel",
+          "=",
+          "one more towel"
+        ]
+      ],
+      "mistakes": [
+        {
+          "m": "m7",
+          "wrong": "I'm sorry, i forgot.",
+          "right": [
+            "I'm sorry, I forgot."
+          ]
+        },
+        {
+          "m": "m1",
+          "wrong": "I'm talking to my colleagues about work.",
+          "right": [
+            "I talk to my colleagues about work."
+          ]
+        },
+        {
+          "m": "m2",
+          "wrong": "Dogs do not understands words.",
+          "right": [
+            "Dogs don't understand words.",
+            "Dogs do not understand words."
+          ]
+        }
+      ],
+      "speaking": {
+        "task": "You are at the hotel reception. Say your reservation name, then make three polite requests. Speak for 1 minute.",
+        "model": "Hello, I have a reservation under Rausin. Could I have a quiet room, please? And could you tell me what time breakfast is? Oh, and is the Wi-Fi free? Thank you very much.",
+        "checks": [
+          "I said my reservation name.",
+          "I used 'Could I have...?' or 'Could you...?' for my requests.",
+          "I said thank you."
+        ],
+        "stretch": "Add one problem: the room is cold. Say it politely."
+      },
+      "homework": "Section 3 (Shadowing). Say the 3 lines again with the recording, once each. 3 minutes.",
+      "listening": {
+        "rec": "meetingtime",
+        "gist": {
+          "q": "Why does Lucy call Anna?",
+          "a": "She wants to move Tuesday's meeting from 11 to 9 o'clock, because she has another important meeting at 12."
+        },
+        "questions": [
+          {
+            "q": "What time was the meeting at first?",
+            "options": [
+              "At 11.",
+              "At 9.",
+              "At 1 p.m."
+            ],
+            "proof": "Anna says: 'We said 11, didn't we?'"
+          },
+          {
+            "q": "What time do they finally choose?",
+            "options": [
+              "9 o'clock.",
+              "1 p.m.",
+              "12 o'clock."
+            ],
+            "proof": "Lucy asks 'Could we make it 9 o'clock?' and Anna answers 'No problem.'"
+          },
+          {
+            "q": "Who will tell everyone about the change?",
+            "options": [
+              "Anna, in an email to everyone.",
+              "Lucy, when she sees Sven.",
+              "Nobody."
+            ],
+            "proof": "Anna says: 'Don't worry about telling Sven. I'll send an email to everyone to confirm the time has changed.'"
+          }
+        ]
+      },
+      "shadow": {
+        "rec": "meetingtime",
+        "lines": [
+          {
+            "ref": "Transcript, Lucy, 2nd turn",
+            "text": "Would it be possible to move it?"
+          },
+          {
+            "ref": "Transcript, Anna, 2nd turn",
+            "text": "We could postpone it to the afternoon, to 1 p.m., for example."
+          },
+          {
+            "ref": "Transcript, Lucy, middle",
+            "text": "My report is ready and I'm looking forward to presenting it."
+          }
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "title": "At the restaurant",
+      "tense": "Travel English · ordering food",
+      "why": "Day 4: restaurants. Booking a table, ordering, and paying the bill.",
+      "explain": "Ordering: 'I'll have the salmon.' In the US, the bill is 'the check'; in Britain, 'the bill'. Both are fine.",
+      "frTask": "Tâche : commandez un repas complet à voix haute : entrée, plat, boisson. Une minute.",
+      "phrases": [
+        [
+          "A table for two, please.",
+          "Une table pour deux, s'il vous plaît."
+        ],
+        [
+          "Could I see the menu, please?",
+          "Pourrais-je voir le menu, s'il vous plaît ?"
+        ],
+        [
+          "I'll have the salmon, please.",
+          "Je vais prendre le saumon, s'il vous plaît."
+        ],
+        [
+          "Could we have the bill, please?",
+          "Pourrions-nous avoir l'addition, s'il vous plaît ?"
+        ],
+        [
+          "Is service included?",
+          "Le service est-il compris ?"
+        ],
+        [
+          "a starter · a main course · a dessert",
+          "une entrée · un plat principal · un dessert"
+        ]
+      ],
+      "dictation": [
+        "A table for two, please.",
+        "I'll have the salmon, please.",
+        "Could we have the bill, please?"
+      ],
+      "pairs": [
+        [
+          "a starter",
+          "=",
+          "an appetizer (US)"
+        ],
+        [
+          "the bill",
+          "=",
+          "the check (US)"
+        ],
+        [
+          "a main course",
+          "=",
+          "an entree (US)"
+        ],
+        [
+          "to order",
+          "→",
+          "an order"
+        ],
+        [
+          "tasty",
+          "=",
+          "delicious"
+        ]
+      ],
+      "mistakes": [
+        {
+          "m": "m3",
+          "wrong": "I'm going to bed at eleven every night.",
+          "right": [
+            "I go to bed at eleven every night.",
+            "I go to bed at eleven."
+          ]
+        },
+        {
+          "m": "m4",
+          "wrong": "I read in my bed.",
+          "right": [
+            "I read in bed."
+          ]
+        },
+        {
+          "m": "m5",
+          "wrong": "I'm in good form.",
+          "right": [
+            "I feel in good shape.",
+            "I'm in good shape.",
+            "I am in good shape."
+          ]
+        }
+      ],
+      "speaking": {
+        "task": "Order a full dinner in English: a drink, a starter, a main course. Speak for 1 minute.",
+        "model": "Hello, a table for two, please. Could I see the menu? I'll have the soup to start, then the salmon, and a glass of white wine, please. Thank you.",
+        "checks": [
+          "I used 'I'll have...' to order.",
+          "I ordered a drink and two courses.",
+          "I was polite: please and thank you."
+        ],
+        "stretch": "Ask one question about a dish: 'Is it spicy?'"
+      },
+      "homework": "Section 4. Do the dictation once more, then read your three sentences aloud. 3 minutes.",
+      "listening": {
+        "rec": "party",
+        "gist": {
+          "q": "Who is calling, and why?",
+          "a": "A friend. She invites you to her birthday party, then she gives directions to the house."
+        },
+        "questions": [
+          {
+            "q": "Where is the party?",
+            "options": [
+              "At her cousin's house.",
+              "At her flat.",
+              "At a restaurant."
+            ],
+            "proof": "Message 1: the party is at her cousin's house, in the countryside."
+          },
+          {
+            "q": "Which exit do you take on the motorway?",
+            "options": [
+              "Exit 13A.",
+              "Exit 30A.",
+              "Exit 80."
+            ],
+            "proof": "Message 2: drive past Brownsville and take exit 13A."
+          },
+          {
+            "q": "Which bus goes to Brownsville?",
+            "options": [
+              "The number 80.",
+              "The number 13.",
+              "The number 18."
+            ],
+            "proof": "Message 2: you can get the number 80 to Brownsville."
+          }
+        ]
+      },
+      "shadow": {
+        "rec": "party",
+        "lines": [
+          {
+            "ref": "Paragraph 2 (message 1)",
+            "text": "She lives in the countryside in a nice big house with a swimming pool."
+          },
+          {
+            "ref": "Paragraph 5 (message 2)",
+            "text": "You drive down the road there and turn left."
+          },
+          {
+            "ref": "Paragraph 5 (message 2)",
+            "text": "It's the first big house on the right."
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "title": "Shopping",
+      "tense": "Travel English · in the shops",
+      "why": "Day 5: shopping in Salt Lake City. Sizes, prices, paying, and polite answers to shop assistants.",
+      "explain": "The assistant asks: 'Can I help you?' If you only look: 'I'm just looking, thank you.' Prices: 'How much is it?'",
+      "frTask": "Tâche : décrivez un achat que vous voulez faire à Salt Lake City. Quoi, pour qui, quel prix ? Une minute.",
+      "phrases": [
+        [
+          "I'm just looking, thank you.",
+          "Je regarde seulement, merci."
+        ],
+        [
+          "Do you have this in a smaller size?",
+          "Avez-vous ceci dans une taille plus petite ?"
+        ],
+        [
+          "How much is it?",
+          "Combien ça coûte ?"
+        ],
+        [
+          "Is it on sale?",
+          "Est-ce que c'est en promotion ?"
+        ],
+        [
+          "Can I pay by card?",
+          "Puis-je payer par carte ?"
+        ],
+        [
+          "a receipt · a refund",
+          "un reçu · un remboursement"
+        ]
+      ],
+      "dictation": [
+        "I'm just looking, thank you.",
+        "Do you have this in a smaller size?",
+        "Can I pay by card?"
+      ],
+      "pairs": [
+        [
+          "a shop",
+          "=",
+          "a store (US)"
+        ],
+        [
+          "a size",
+          "→",
+          "to try on"
+        ],
+        [
+          "cheap",
+          "=",
+          "not expensive"
+        ],
+        [
+          "on sale",
+          "=",
+          "reduced"
+        ],
+        [
+          "to pay",
+          "→",
+          "the payment"
+        ]
+      ],
+      "mistakes": [
+        {
+          "m": "m6",
+          "wrong": "I can't go on friday.",
+          "right": [
+            "I can't go on Friday."
+          ]
+        },
+        {
+          "m": "m7",
+          "wrong": "I'm sorry, i forgot.",
+          "right": [
+            "I'm sorry, I forgot."
+          ]
+        },
+        {
+          "m": "m1",
+          "wrong": "I'm talking to my colleagues about work.",
+          "right": [
+            "I talk to my colleagues about work."
+          ]
+        }
+      ],
+      "speaking": {
+        "task": "You are in a clothes shop. Answer the assistant, ask for a size, and ask the price. Speak for 1 minute.",
+        "model": "I'm just looking, thank you. Oh, this jumper is nice. Do you have it in a smaller size? And how much is it? Can I pay by card?",
+        "checks": [
+          "I answered the assistant politely.",
+          "I asked about a size and a price.",
+          "I used a question with 'Do you have...?'"
+        ],
+        "stretch": "Say it is a present for your grandson or granddaughter."
+      },
+      "homework": "Section 1. Say the 6 phrases again, aloud, twice. 3 minutes.",
+      "listening": {
+        "rec": "customer",
+        "gist": {
+          "q": "What does Andrea want?",
+          "a": "An extension on the payment terms, from 30 to 60 days, because her company has cash flow problems. Junko agrees to make an exception this time."
+        },
+        "questions": [
+          {
+            "q": "Why is Andrea calling?",
+            "options": [
+              "To ask for more time to pay the invoice.",
+              "To complain about the delivery.",
+              "To place a first order."
+            ],
+            "proof": "Andrea says: 'I'm calling about the invoice and the payment terms. I need a favour.'"
+          },
+          {
+            "q": "What extra promise does Andrea make?",
+            "options": [
+              "She will place another new order, the same size as last time.",
+              "She will pay in cash.",
+              "She will visit Junko's office."
+            ],
+            "proof": "Andrea says: 'Actually, I also want to place another new order. The same size order as last time.'"
+          },
+          {
+            "q": "What does Junko decide?",
+            "options": [
+              "To make an exception this time.",
+              "To refuse the extension.",
+              "To stop working with Andrea."
+            ],
+            "proof": "Junko says: 'Yes, I think we can make an exception this time.'"
+          }
+        ]
+      },
+      "shadow": {
+        "rec": "customer",
+        "lines": [
+          {
+            "ref": "Transcript, Andrea, 4th turn",
+            "text": "I promise this won't become the norm."
+          },
+          {
+            "ref": "Transcript, Junko, middle",
+            "text": "Let me see what I can do."
+          },
+          {
+            "ref": "Transcript, Junko, near the end",
+            "text": "I'll keep an eye out for it."
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "title": "Small talk with Americans",
+      "tense": "Social English · meeting people",
+      "why": "Day 6: small talk. You will meet your daughter's friends and neighbours. Simple questions and answers keep the conversation going.",
+      "explain": "Small talk: 'Where are you from?' 'How do you know...?' Answer, then ask the same question back: 'And you?'",
+      "frTask": "Tâche : présentez-vous comme à une voisine de votre fille. Qui vous êtes, d'où vous venez, pourquoi vous êtes là. Une minute.",
+      "phrases": [
+        [
+          "Where are you from?",
+          "D'où venez-vous ?"
+        ],
+        [
+          "I'm from the south of France, near Avignon.",
+          "Je viens du sud de la France, près d'Avignon."
+        ],
+        [
+          "How do you know my daughter?",
+          "Comment connaissez-vous ma fille ?"
+        ],
+        [
+          "It is colder here than in Avignon.",
+          "Il fait plus froid ici qu'à Avignon."
+        ],
+        [
+          "What do you do for a living?",
+          "Que faites-vous dans la vie ?"
+        ],
+        [
+          "lovely to meet you",
+          "ravi de faire votre connaissance"
+        ]
+      ],
+      "dictation": [
+        "I'm from the south of France.",
+        "How do you know my daughter?",
+        "Lovely to meet you."
+      ],
+      "pairs": [
+        [
+          "to meet",
+          "→",
+          "a meeting"
+        ],
+        [
+          "a neighbour",
+          "=",
+          "a neighbor (US)"
+        ],
+        [
+          "cold",
+          "=",
+          "chilly"
+        ],
+        [
+          "lovely",
+          "=",
+          "very nice"
+        ],
+        [
+          "for a living",
+          "=",
+          "as a job"
+        ]
+      ],
+      "mistakes": [
+        {
+          "m": "m2",
+          "wrong": "Dogs do not understands words.",
+          "right": [
+            "Dogs don't understand words.",
+            "Dogs do not understand words."
+          ]
+        },
+        {
+          "m": "m3",
+          "wrong": "I'm going to bed at eleven every night.",
+          "right": [
+            "I go to bed at eleven every night.",
+            "I go to bed at eleven."
+          ]
+        },
+        {
+          "m": "m4",
+          "wrong": "I read in my bed.",
+          "right": [
+            "I read in bed."
+          ]
+        }
+      ],
+      "speaking": {
+        "task": "Introduce yourself to a neighbour of your daughter: who you are, where you are from, why you are in Salt Lake City. Speak for 1 minute.",
+        "model": "Hello, lovely to meet you. I'm Isabelle, Claire's mother. I'm from the south of France, near Avignon. I'm here for ten days to visit my daughter. It is colder here than at home!",
+        "checks": [
+          "I said my name and where I am from.",
+          "I said why I am in Salt Lake City.",
+          "I finished politely: lovely to meet you."
+        ],
+        "stretch": "Ask her one small-talk question back."
+      },
+      "homework": "Section 3 (Shadowing). Say the 3 lines again with the recording, once each. 3 minutes.",
+      "listening": {
+        "rec": "friend",
+        "gist": {
+          "q": "Who are Patrick and Selina?",
+          "a": "Two old friends. They meet by chance after at least fifteen years."
+        },
+        "questions": [
+          {
+            "q": "How long has Selina been back?",
+            "options": [
+              "For almost five months.",
+              "For fifteen years.",
+              "For a couple of years."
+            ],
+            "proof": "Line 14: I've been back now for almost five months."
+          },
+          {
+            "q": "Why did she leave London?",
+            "options": [
+              "The job was not a dream and London was too expensive.",
+              "She got married.",
+              "She wanted to see Patrick."
+            ],
+            "proof": "Line 12: the dream job wasn't really a dream, and London is so expensive."
+          },
+          {
+            "q": "What is Patrick's news?",
+            "options": [
+              "He is married and has two kids.",
+              "He moved to London.",
+              "He has a new job."
+            ],
+            "proof": "Lines 17 and 19: I'm married now. We've got two kids."
+          }
+        ]
+      },
+      "shadow": {
+        "rec": "friend",
+        "lines": [
+          {
+            "ref": "Line 3",
+            "text": "Well, well. Patrick Eastwood. How have you been?"
+          },
+          {
+            "ref": "From line 14",
+            "text": "I've been back now for almost five months."
+          },
+          {
+            "ref": "Line 17",
+            "text": "Oh, I'm very happy. I'm married now. We've just celebrated our tenth anniversary."
+          }
+        ]
+      }
+    },
+    {
+      "n": 7,
+      "title": "Winter weather",
+      "tense": "Social English · weather small talk",
+      "why": "Day 7: the weather. Utah in December is cold and snowy. Talking about the weather is the easiest small talk in the US.",
+      "explain": "Weather: 'It is freezing.' 'They say it will snow.' 'below zero' = en dessous de zéro. You know the mistral: compare the two!",
+      "frTask": "Tâche : comparez le temps à Salt Lake City et à Avignon : le froid, la neige, le mistral. Une minute.",
+      "phrases": [
+        [
+          "It is freezing today!",
+          "Il fait un froid glacial aujourd'hui !"
+        ],
+        [
+          "They say it will snow this weekend.",
+          "On dit qu'il va neiger ce week-end."
+        ],
+        [
+          "Is it always this cold in December?",
+          "Est-ce qu'il fait toujours aussi froid en décembre ?"
+        ],
+        [
+          "The mountains look beautiful with the snow.",
+          "Les montagnes sont magnifiques avec la neige."
+        ],
+        [
+          "I don't miss the rain at all.",
+          "La pluie ne me manque pas du tout."
+        ],
+        [
+          "below zero · a cold snap",
+          "en dessous de zéro · un coup de froid"
+        ]
+      ],
+      "dictation": [
+        "It is freezing today.",
+        "They say it will snow this weekend.",
+        "I don't miss the rain at all."
+      ],
+      "pairs": [
+        [
+          "freezing",
+          "=",
+          "very cold"
+        ],
+        [
+          "snow",
+          "→",
+          "snowy"
+        ],
+        [
+          "a forecast",
+          "→",
+          "to forecast"
+        ],
+        [
+          "a cold snap",
+          "=",
+          "a short very cold period"
+        ],
+        [
+          "below zero",
+          "=",
+          "under zero degrees"
+        ]
+      ],
+      "mistakes": [
+        {
+          "m": "m5",
+          "wrong": "I'm in good form.",
+          "right": [
+            "I feel in good shape.",
+            "I'm in good shape.",
+            "I am in good shape."
+          ]
+        },
+        {
+          "m": "m6",
+          "wrong": "I can't go on friday.",
+          "right": [
+            "I can't go on Friday."
+          ]
+        },
+        {
+          "m": "m7",
+          "wrong": "I'm sorry, i forgot.",
+          "right": [
+            "I'm sorry, I forgot."
+          ]
+        }
+      ],
+      "speaking": {
+        "task": "Compare the weather in Salt Lake City and in Avignon: the cold, the snow, the mistral. Speak for 1 minute.",
+        "model": "It is freezing here in December, and it often snows. In Avignon it is cold too, but different: we have the mistral, a very cold wind. I don't miss the rain at all. The mountains here are beautiful with the snow.",
+        "checks": [
+          "I described the weather in both places.",
+          "I used 'colder than' or another comparison.",
+          "I gave one opinion."
+        ],
+        "stretch": "Say what you wear for this weather."
+      },
+      "homework": "Section 4. Do the dictation once more, then read your three sentences aloud. 3 minutes.",
+      "listening": {
+        "rec": "weather",
+        "gist": {
+          "q": "Is the week good or bad in the south? And at the weekend?",
+          "a": "In the south the week starts well: mostly dry until Thursday. At the weekend: cloudy skies and rain."
+        },
+        "questions": [
+          {
+            "q": "Where will today's showers be heavy, and even thundery?",
+            "options": [
+              "In Manchester and across the Pennines.",
+              "In London.",
+              "In Wales."
+            ],
+            "proof": "Paragraph 2: thundery in Manchester and across the Pennines."
+          },
+          {
+            "q": "What temperatures can people expect in the week?",
+            "options": [
+              "29 to 30 degrees.",
+              "21 degrees.",
+              "34 degrees."
+            ],
+            "proof": "Paragraph 3: temperatures everywhere at 29 to 30 degrees."
+          },
+          {
+            "q": "When will the rain reach the south coast?",
+            "options": [
+              "By Saturday afternoon.",
+              "On Thursday.",
+              "Tomorrow morning."
+            ],
+            "proof": "Paragraph 4: it will reach the south coast by Saturday afternoon."
+          }
+        ]
+      },
+      "shadow": {
+        "rec": "weather",
+        "lines": [
+          {
+            "ref": "Paragraph 1",
+            "text": "They'll all clear up by lunchtime, though."
+          },
+          {
+            "ref": "Paragraph 3",
+            "text": "Elsewhere it becomes dry today, but with some foggy patches towards Wales."
+          },
+          {
+            "ref": "Paragraph 4",
+            "text": "That's all from me until tomorrow. Enjoy the mini-heatwave while you can!"
+          }
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "title": "Asking for directions",
+      "tense": "Travel English · finding your way",
+      "why": "Day 8: asking the way. Downtown Salt Lake City is easy, but you need the phrases to ask and to understand the answer.",
+      "explain": "Directions: 'How do I get to...?' Answers: turn left, turn right, go straight on, at the traffic lights, on your right.",
+      "frTask": "Tâche : demandez le chemin pour trois endroits différents à voix haute. Une minute.",
+      "phrases": [
+        [
+          "Excuse me, how do I get to Temple Square?",
+          "Excusez-moi, comment je fais pour aller à Temple Square ?"
+        ],
+        [
+          "Is it far from here?",
+          "Est-ce que c'est loin d'ici ?"
+        ],
+        [
+          "Can I walk there?",
+          "Puis-je y aller à pied ?"
+        ],
+        [
+          "Turn left at the traffic lights.",
+          "Tournez à gauche aux feux."
+        ],
+        [
+          "Could you show me on the map?",
+          "Pourriez-vous me montrer sur la carte ?"
+        ],
+        [
+          "straight on · on your right",
+          "tout droit · sur votre droite"
+        ]
+      ],
+      "dictation": [
+        "How do I get to Temple Square?",
+        "Is it far from here?",
+        "Turn left at the traffic lights."
+      ],
+      "pairs": [
+        [
+          "far",
+          "=",
+          "not near"
+        ],
+        [
+          "to turn left",
+          "→",
+          "a left turn"
+        ],
+        [
+          "a map",
+          "→",
+          "the directions"
+        ],
+        [
+          "on foot",
+          "=",
+          "walking"
+        ],
+        [
+          "next to",
+          "=",
+          "beside"
+        ]
+      ],
+      "mistakes": [
+        {
+          "m": "m1",
+          "wrong": "I'm talking to my colleagues about work.",
+          "right": [
+            "I talk to my colleagues about work."
+          ]
+        },
+        {
+          "m": "m4",
+          "wrong": "I read in my bed.",
+          "right": [
+            "I read in bed."
+          ]
+        },
+        {
+          "m": "m2",
+          "wrong": "Dogs do not understands words.",
+          "right": [
+            "Dogs don't understand words.",
+            "Dogs do not understand words."
+          ]
+        }
+      ],
+      "speaking": {
+        "task": "Ask a passer-by for directions to a place in the city, then repeat the answer aloud. Speak for 1 minute.",
+        "model": "Excuse me, how do I get to Temple Square? Is it far from here? Can I walk there? So, straight on, then turn left at the traffic lights. Thank you very much!",
+        "checks": [
+          "I asked politely: 'Excuse me, how do I get to...?'",
+          "I asked if it is far.",
+          "I repeated the directions to check."
+        ],
+        "stretch": "Add: 'I'm visiting my daughter, I don't know the city yet.'"
+      },
+      "homework": "Section 3 (Shadowing). Say the 3 lines again with the recording, once each. 3 minutes.",
+      "listening": {
+        "rec": "explain",
+        "gist": {
+          "q": "What does the student ask about?",
+          "a": "Fibonacci numbers: what they are (a sequence where each number is the sum of the two before: 1, 1, 2, 3, 5, 8) and why they are important (we see them in geometry and in nature)."
+        },
+        "questions": [
+          {
+            "q": "Who was Fibonacci?",
+            "options": [
+              "A European mathematician in the Middle Ages.",
+              "A student in the class.",
+              "A famous artist."
+            ],
+            "proof": "The professor says: 'Fibonacci was a European mathematician in the Middle Ages.'"
+          },
+          {
+            "q": "How does the sequence work?",
+            "options": [
+              "Each number is the two numbers before it, added together.",
+              "Each number is double the one before.",
+              "The numbers are random."
+            ],
+            "proof": "The professor says: 'The third number is the first number plus the second number.'"
+          },
+          {
+            "q": "Where do we see Fibonacci numbers?",
+            "options": [
+              "In geometry and in nature, for example in plants.",
+              "Only in exams.",
+              "In music."
+            ],
+            "proof": "The professor says: 'Fibonacci numbers are common in geometry, they are common in nature, for example in plants.'"
+          }
+        ]
+      },
+      "shadow": {
+        "rec": "explain",
+        "lines": [
+          {
+            "ref": "Transcript, student, 1st question",
+            "text": "I hope this isn't a silly question, but what does Fibonacci actually mean?"
+          },
+          {
+            "ref": "Transcript, professor, 2nd answer",
+            "text": "No question is ever silly – it's always good to ask."
+          },
+          {
+            "ref": "Transcript, student, end",
+            "text": "Could you give us some more examples?"
+          }
+        ]
+      }
+    },
+    {
+      "n": 9,
+      "title": "Changing plans",
+      "tense": "Social English · moving a meeting",
+      "why": "Day 9: plans change on holiday too. Proposing another time, apologising, staying relaxed. You know this recording from your practice page.",
+      "explain": "Changing plans: 'Something has come up.' 'Could we meet a bit later?' 'Shall we move it to Friday?'",
+      "frTask": "Tâche : vous devez déplacer un déjeuner avec votre fille. Expliquez et proposez un autre moment. Une minute.",
+      "phrases": [
+        [
+          "Something has come up.",
+          "J'ai un empêchement."
+        ],
+        [
+          "Could we meet a bit later?",
+          "Pourrions-nous nous retrouver un peu plus tard ?"
+        ],
+        [
+          "I'm so sorry I'm late.",
+          "Je suis vraiment désolée d'être en retard."
+        ],
+        [
+          "Shall we move it to Friday?",
+          "Et si on le déplaçait à vendredi ?"
+        ],
+        [
+          "No problem at all.",
+          "Pas de problème du tout."
+        ],
+        [
+          "to postpone · to bring forward",
+          "reporter · avancer (un rendez-vous)"
+        ]
+      ],
+      "dictation": [
+        "Something has come up.",
+        "Could we meet a bit later?",
+        "Shall we move it to Friday?"
+      ],
+      "pairs": [
+        [
+          "to cancel",
+          "=",
+          "to call off"
+        ],
+        [
+          "to postpone",
+          "=",
+          "to put off"
+        ],
+        [
+          "late",
+          "=",
+          "not on time"
+        ],
+        [
+          "to bring forward",
+          "=",
+          "to move earlier"
+        ],
+        [
+          "a plan",
+          "→",
+          "to plan"
+        ]
+      ],
+      "mistakes": [
+        {
+          "m": "m3",
+          "wrong": "I'm going to bed at eleven every night.",
+          "right": [
+            "I go to bed at eleven every night.",
+            "I go to bed at eleven."
+          ]
+        },
+        {
+          "m": "m6",
+          "wrong": "I can't go on friday.",
+          "right": [
+            "I can't go on Friday."
+          ]
+        },
+        {
+          "m": "m5",
+          "wrong": "I'm in good form.",
+          "right": [
+            "I feel in good shape.",
+            "I'm in good shape.",
+            "I am in good shape."
+          ]
+        }
+      ],
+      "speaking": {
+        "task": "You must move a lunch with your daughter. Apologise, explain, and propose another time. Speak for 1 minute.",
+        "model": "I'm so sorry, something has come up. Could we meet a bit later? Or shall we move our lunch to Friday? Friday is fine for me. No problem at all, I hope. See you soon!",
+        "checks": [
+          "I apologised.",
+          "I explained in one sentence.",
+          "I proposed another time."
+        ],
+        "stretch": "Say why: you have a video call for work."
+      },
+      "homework": "Section 1. Say the 6 phrases again, aloud, twice. 3 minutes.",
+      "listening": {
+        "rec": "plans",
+        "gist": {
+          "q": "What does Francesco want to change?",
+          "a": "The theatre plan. He can't go this Friday because he has a concert."
+        },
+        "questions": [
+          {
+            "q": "When is Sachi going to buy the tickets?",
+            "options": [
+              "This afternoon.",
+              "Tomorrow.",
+              "She already has them."
+            ],
+            "proof": "Line 6: I'm going to buy them this afternoon."
+          },
+          {
+            "q": "Why can't Francesco go on Friday?",
+            "options": [
+              "He has a concert.",
+              "He is ill.",
+              "He has cinema tickets."
+            ],
+            "proof": "Line 9: I have a concert this Friday."
+          },
+          {
+            "q": "What is the new plan?",
+            "options": [
+              "Dinner before the concert, then the play next Friday.",
+              "The cinema next week.",
+              "They cancel everything."
+            ],
+            "proof": "Line 19: dinner before my concert, then next Friday we can go to the play."
+          }
+        ]
+      },
+      "shadow": {
+        "rec": "plans",
+        "lines": [
+          {
+            "ref": "Line 6",
+            "text": "No, I don't. I'm going to buy them this afternoon."
+          },
+          {
+            "ref": "Line 9",
+            "text": "I can't go to the theatre on Friday. Something's come up. I have a concert this Friday."
+          },
+          {
+            "ref": "Line 13",
+            "text": "How about next week? Are you free then? I can definitely go next Friday."
+          }
+        ]
+      }
+    },
+    {
+      "n": 10,
+      "title": "Health and the pharmacy",
+      "tense": "Travel English · health, emergencies",
+      "why": "Day 10: health. A cold, a headache, the pharmacy. Important phrases when you travel in winter.",
+      "explain": "At the chemist's (US: the drugstore): 'I have a headache.' 'Do you have something for a cold?' Medicine: 'twice a day'.",
+      "frTask": "Tâche : décrivez un petit problème de santé au pharmacien et demandez quelque chose. Une minute.",
+      "phrases": [
+        [
+          "I have a headache.",
+          "J'ai mal à la tête."
+        ],
+        [
+          "Do you have something for a cold?",
+          "Avez-vous quelque chose contre le rhume ?"
+        ],
+        [
+          "I need to see a doctor.",
+          "J'ai besoin de voir un médecin."
+        ],
+        [
+          "Is there a pharmacy near here?",
+          "Y a-t-il une pharmacie près d'ici ?"
+        ],
+        [
+          "I take this medicine twice a day.",
+          "Je prends ce médicament deux fois par jour."
+        ],
+        [
+          "a prescription · painkillers",
+          "une ordonnance · des antidouleurs"
+        ]
+      ],
+      "dictation": [
+        "I have a headache.",
+        "Do you have something for a cold?",
+        "I take this medicine twice a day."
+      ],
+      "pairs": [
+        [
+          "a chemist's",
+          "=",
+          "a drugstore (US)"
+        ],
+        [
+          "a headache",
+          "=",
+          "a pain in the head"
+        ],
+        [
+          "a cold",
+          "→",
+          "to catch a cold"
+        ],
+        [
+          "twice a day",
+          "=",
+          "two times a day"
+        ],
+        [
+          "medicine",
+          "=",
+          "medication (US)"
+        ]
+      ],
+      "mistakes": [
+        {
+          "m": "m7",
+          "wrong": "I'm sorry, i forgot.",
+          "right": [
+            "I'm sorry, I forgot."
+          ]
+        },
+        {
+          "m": "m2",
+          "wrong": "Dogs do not understands words.",
+          "right": [
+            "Dogs don't understand words.",
+            "Dogs do not understand words."
+          ]
+        },
+        {
+          "m": "m4",
+          "wrong": "I read in my bed.",
+          "right": [
+            "I read in bed."
+          ]
+        }
+      ],
+      "speaking": {
+        "task": "At the pharmacy: describe a small health problem and ask for something. Speak for 1 minute.",
+        "model": "Hello, I have a headache and a little cold. Do you have something for a cold? I take this medicine twice a day, is that OK? Thank you very much.",
+        "checks": [
+          "I described my problem.",
+          "I asked for something for it.",
+          "I checked how to take it."
+        ],
+        "stretch": "Say you are allergic to something, or that you are not allergic to anything."
+      },
+      "homework": "Section 3 (Shadowing). Say the 3 lines again with the recording, once each. 3 minutes.",
+      "listening": {
+        "rec": "chemist",
+        "gist": {
+          "q": "What does the customer need?",
+          "a": "Something for a sore throat and a bad cough. He buys lozenges for £7.49. The chemist says he should see a doctor if the cough continues."
+        },
+        "questions": [
+          {
+            "q": "Why does he choose the lozenges?",
+            "options": [
+              "The syrup is more expensive.",
+              "The syrup tastes bad.",
+              "There is no syrup."
+            ],
+            "proof": "The chemist says 'The syrup is more expensive', and the customer answers: 'I'll take the lozenges, then.'"
+          },
+          {
+            "q": "How often should he take a lozenge?",
+            "options": [
+              "One every four to six hours, before mealtimes.",
+              "Three a day, after mealtimes.",
+              "One a day, at night."
+            ],
+            "proof": "The chemist says: 'Just one every four to six hours. Take it before mealtimes.'"
+          },
+          {
+            "q": "Why can't he have antibiotics?",
+            "options": [
+              "He needs a prescription.",
+              "They are too expensive.",
+              "The chemist has none left."
+            ],
+            "proof": "The chemist says: 'I'm afraid you need a prescription for that.'"
+          }
+        ]
+      },
+      "shadow": {
+        "rec": "chemist",
+        "lines": [
+          {
+            "ref": "Transcript, customer, 1st turn",
+            "text": "I need something for a sore throat … and I can't stop coughing."
+          },
+          {
+            "ref": "Transcript, chemist, middle",
+            "text": "Just one every four to six hours."
+          },
+          {
+            "ref": "Transcript, chemist, near the end",
+            "text": "You should really see a doctor if that cough continues."
+          }
+        ]
+      }
+    },
+    {
+      "n": 11,
+      "title": "Driving and delays",
+      "tense": "Travel English · transport problems",
+      "why": "Day 11: renting a car and dealing with delays. Utah is big; you may drive to the mountains.",
+      "explain": "Driving: 'I'd like to rent a car for three days.' In the US, petrol is 'gas' and speeds are in miles per hour.",
+      "frTask": "Tâche : imaginez que vous louez une voiture. Dites ce que vous voulez : combien de jours, quelles questions. Une minute.",
+      "phrases": [
+        [
+          "I'd like to rent a car for three days.",
+          "Je voudrais louer une voiture pour trois jours."
+        ],
+        [
+          "Is insurance included?",
+          "L'assurance est-elle comprise ?"
+        ],
+        [
+          "Where can I park near downtown?",
+          "Où puis-je me garer près du centre-ville ?"
+        ],
+        [
+          "The speed limit is in miles per hour.",
+          "La limite de vitesse est en miles par heure."
+        ],
+        [
+          "I'm afraid my flight is delayed.",
+          "Je crains que mon vol soit retardé."
+        ],
+        [
+          "a petrol station · a gas station (US)",
+          "une station-service · une station-service (US)"
+        ]
+      ],
+      "dictation": [
+        "I'd like to rent a car for three days.",
+        "Is insurance included?",
+        "Where can I park near downtown?"
+      ],
+      "pairs": [
+        [
+          "to rent a car",
+          "=",
+          "to hire a car (UK)"
+        ],
+        [
+          "petrol",
+          "=",
+          "gas (US)"
+        ],
+        [
+          "downtown",
+          "=",
+          "the city centre"
+        ],
+        [
+          "a delay",
+          "→",
+          "delayed"
+        ],
+        [
+          "a speed limit",
+          "=",
+          "the maximum speed"
+        ]
+      ],
+      "mistakes": [
+        {
+          "m": "m1",
+          "wrong": "I'm talking to my colleagues about work.",
+          "right": [
+            "I talk to my colleagues about work."
+          ]
+        },
+        {
+          "m": "m5",
+          "wrong": "I'm in good form.",
+          "right": [
+            "I feel in good shape.",
+            "I'm in good shape.",
+            "I am in good shape."
+          ]
+        },
+        {
+          "m": "m3",
+          "wrong": "I'm going to bed at eleven every night.",
+          "right": [
+            "I go to bed at eleven every night.",
+            "I go to bed at eleven."
+          ]
+        }
+      ],
+      "speaking": {
+        "task": "At the car rental desk: say what you want and ask two questions. Speak for 1 minute.",
+        "model": "Hello, I'd like to rent a car for three days. Is insurance included? And is there a GPS in the car? I want to drive to the mountains. Thank you.",
+        "checks": [
+          "I said how many days.",
+          "I asked two questions.",
+          "I was polite."
+        ],
+        "stretch": "Say where you want to drive and why."
+      },
+      "homework": "Section 4. Do the dictation once more, then read your three sentences aloud. 3 minutes.",
+      "listening": {
+        "rec": "late",
+        "gist": {
+          "q": "What is the student's problem?",
+          "a": "He arrives late and asks a lot of questions. In the end, he is in the wrong class."
+        },
+        "questions": [
+          {
+            "q": "When do the students get their tests back?",
+            "options": [
+              "Next Tuesday.",
+              "Next Thursday.",
+              "Today."
+            ],
+            "proof": "Line 6: we get them next Tuesday."
+          },
+          {
+            "q": "What page are they on?",
+            "options": [
+              "Page 34.",
+              "Page 43.",
+              "Page 24."
+            ],
+            "proof": "Line 10: page 34."
+          },
+          {
+            "q": "What is the class about?",
+            "options": [
+              "Software engineering.",
+              "Early American History.",
+              "English."
+            ],
+            "proof": "Line 26: this is a class on software engineering."
+          }
+        ]
+      },
+      "shadow": {
+        "rec": "late",
+        "lines": [
+          {
+            "ref": "Line 7",
+            "text": "I'm sorry, I didn't catch that. When do we get them?"
+          },
+          {
+            "ref": "Line 22",
+            "text": "Can you be quiet? I'm trying to listen to the lecture."
+          },
+          {
+            "ref": "Line 26",
+            "text": "What are you talking about? This is a class on software engineering."
+          }
+        ]
+      }
+    },
+    {
+      "n": 12,
+      "title": "Goodbyes and next time",
+      "tense": "Social English · saying goodbye",
+      "why": "Day 12: the last day. Thanking your hosts, inviting them to France, and looking forward to the next visit.",
+      "explain": "Goodbyes: 'Thank you so much for everything.' 'You must come and visit us.' 'Keep in touch!' 'I look forward to...'",
+      "frTask": "Tâche : faites vos au revoir à votre fille et à ses amis. Remerciez, invitez-les en France. Une minute.",
+      "phrases": [
+        [
+          "Thank you so much for everything.",
+          "Merci beaucoup pour tout."
+        ],
+        [
+          "I had a wonderful time.",
+          "J'ai passé un moment merveilleux."
+        ],
+        [
+          "You must come and visit us in Avignon.",
+          "Vous devez venir nous voir à Avignon."
+        ],
+        [
+          "Keep in touch!",
+          "Restons en contact !"
+        ],
+        [
+          "I look forward to seeing you again.",
+          "J'ai hâte de vous revoir."
+        ],
+        [
+          "Have a safe flight home.",
+          "Bon vol retour."
+        ]
+      ],
+      "dictation": [
+        "Thank you so much for everything.",
+        "You must come and visit us in Avignon.",
+        "I look forward to seeing you again."
+      ],
+      "pairs": [
+        [
+          "wonderful",
+          "=",
+          "marvellous"
+        ],
+        [
+          "to keep in touch",
+          "=",
+          "to stay in contact"
+        ],
+        [
+          "to look forward to",
+          "=",
+          "to wait happily for"
+        ],
+        [
+          "a host",
+          "→",
+          "to host"
+        ],
+        [
+          "a visit",
+          "→",
+          "to visit"
+        ]
+      ],
+      "mistakes": [
+        {
+          "m": "m6",
+          "wrong": "I can't go on friday.",
+          "right": [
+            "I can't go on Friday."
+          ]
+        },
+        {
+          "m": "m7",
+          "wrong": "I'm sorry, i forgot.",
+          "right": [
+            "I'm sorry, I forgot."
+          ]
+        },
+        {
+          "m": "m1",
+          "wrong": "I'm talking to my colleagues about work.",
+          "right": [
+            "I talk to my colleagues about work."
+          ]
+        }
+      ],
+      "speaking": {
+        "task": "Say goodbye to your daughter and her friends: thank them, invite them to Avignon. Speak for 1 minute.",
+        "model": "Thank you so much for everything. I had a wonderful time here in Salt Lake City. You must come and visit us in Avignon next year. Keep in touch! I look forward to seeing you again.",
+        "checks": [
+          "I thanked them.",
+          "I invited them to France.",
+          "I finished warmly."
+        ],
+        "stretch": "Say one thing you want to do on your next visit."
+      },
+      "homework": "Tell Stephen how this page went: what was easy, what was hard. He writes your next programme from it.",
+      "listening": {
+        "rec": "series",
+        "gist": {
+          "q": "Do the two friends agree about the series?",
+          "a": "Not completely. Both loved the final episode, but the woman thinks this series was not as good as the others."
+        },
+        "questions": [
+          {
+            "q": "Why is the series less exciting for the woman now?",
+            "options": [
+              "No key characters died, so it is predictable.",
+              "There are too many dragons.",
+              "The episodes are too long."
+            ],
+            "proof": "Line 10: this series, no key characters died and we all knew they wouldn't."
+          },
+          {
+            "q": "How many episodes were in this series?",
+            "options": [
+              "Seven.",
+              "Ten.",
+              "Twelve."
+            ],
+            "proof": "Line 13: seven episodes instead of ten."
+          },
+          {
+            "q": "Who is the woman's favourite character now?",
+            "options": [
+              "Cersei.",
+              "Tyrion.",
+              "Jaime."
+            ],
+            "proof": "Line 18: I think my favourite might be Cersei."
+          }
+        ]
+      },
+      "shadow": {
+        "rec": "series",
+        "lines": [
+          {
+            "ref": "Line 4",
+            "text": "It was by far the best episode, definitely."
+          },
+          {
+            "ref": "Line 8",
+            "text": "I know, but still … it's a lot more predictable than it used to be."
+          },
+          {
+            "ref": "Line 12",
+            "text": "Exactly, see! You can't even remember who died!"
+          }
+        ]
+      }
+    }
+  ]
+};
+/* ===================== END OF THE DATA BLOCK ===================== */
+
+(function () {
+  "use strict";
+  var D = DATA.days, LAST = D.length - 1;
+  var SECTION_NAMES = { 1: "Essential phrases", 2: "Listening", 3: "Shadowing", 4: "Dictation", 5: "Word pairs", 6: "My mistakes", 7: "Speaking" };
+  var DECISION = { repeat: "repeat this day", drill: "next day + extra drill", up: "next day + stretch question", next: "next day" };
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function todayISO() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function niceDate(iso) { var p = iso.split("-"); var d = new Date(+p[0], +p[1] - 1, +p[2]); return d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); }
+
+  /* ---------- state (saved in this browser only) ---------- */
+  function blank() { return { v: 2, start: todayISO(), pointer: 0, extra: [], stretch: false, done: false, history: [], archive: [], work: {}, tally: {}, slow: true, last: null, goOn: null }; }
+  function load() { try { var t = localStorage.getItem(DATA.storageKey); if (t) return JSON.parse(t); } catch (e) { } return null; }
+  var saveTimer = null;
+  function save() { try { localStorage.setItem(DATA.storageKey, JSON.stringify(S)); } catch (e) { } }
+  function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 300); }
+  var S = Object.assign(blank(), load() || {});
+  var view = "today", openDay = null, Q = {}, resetArmed = false;
+  function W(i) { return S.work[i] || (S.work[i] = { f: {}, r: {}, c: {}, q: {} }); }
+  function curIdx() { return openDay !== null ? openDay : Math.min(S.pointer, LAST); }
+
+  /* ---------- synthetic voice (phrases, word pairs, dictation only) ---------- */
+  var voices = [];
+  function loadVoices() { try { voices = window.speechSynthesis.getVoices() || []; } catch (e) { voices = []; } }
+  if ("speechSynthesis" in window) { loadVoices(); try { window.speechSynthesis.onvoiceschanged = loadVoices; } catch (e) { } }
+  function speak(text) {
+    if (!("speechSynthesis" in window)) { toast("Audio is not available in this browser. Try Chrome, Edge or Safari."); return; }
+    try {
+      var u = new SpeechSynthesisUtterance(String(text).replace(/\(.*?\)/g, "").replace(/…/g, ","));
+      u.lang = "en-GB"; u.rate = S.slow ? 0.8 : 1;
+      var v = voices.filter(function (x) { return x.lang === "en-GB"; })[0] || voices.filter(function (x) { return /^en/i.test(x.lang); })[0];
+      if (v) u.voice = v;
+      window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+    } catch (e) { toast("Audio is not available in this browser. Try Chrome, Edge or Safari."); }
+  }
+  function toast(msg) { var t = $("#toast"); if (t) { t.textContent = msg; } }
+
+  /* ---------- answer checking ---------- */
+  var NUM = { "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten", "11": "eleven", "12": "twelve" };
+  function canon(s) {
+    s = String(s || "").replace(/[’‘`´]/g, "'").replace(/[.,!?;:"“”…]/g, " ").replace(/\s+/g, " ").trim();
+    s = s.replace(/\bcan't\b/gi, "cannot").replace(/\bcan not\b/gi, "cannot").replace(/\bwon't\b/gi, "will not").replace(/n't\b/gi, " not");
+    s = s.replace(/'m\b/gi, " am").replace(/'re\b/gi, " are").replace(/'ve\b/gi, " have").replace(/'ll\b/gi, " will");
+    s = s.replace(/organiz/gi, "organis").replace(/\bp\s?m\b/gi, "pm").replace(/(\d)(am|pm)\b/gi, "$1 $2");
+    s = s.replace(/\b\d{1,2}\b/g, function (n) { return NUM[n] || n; });
+    s = s.replace(/\s+/g, " ").trim();
+    return s.charAt(0).toLowerCase() + s.slice(1);
+  }
+  function judge(input, rights) {
+    var a = canon(input), i;
+    if (!a) return "empty";
+    for (i = 0; i < rights.length; i++) if (a === canon(rights[i])) return "ok";
+    for (i = 0; i < rights.length; i++) if (a.toLowerCase() === canon(rights[i]).toLowerCase()) return "caps";
+    return "no";
+  }
+  function order(seed, n) { var a = [], i, x = seed * 9301 + 49297, j, t; for (i = 0; i < n; i++) a.push(i); for (i = n - 1; i > 0; i--) { x = (x * 9301 + 49297) % 233280; j = Math.floor(x / 233280 * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  /* ---------- small builders ---------- */
+  function sayBtn(t, label) { return '<button type="button" class="say" data-say="' + esc(t) + '" aria-label="' + esc((label || "Listen") + " (synthetic voice)") + '">' + esc(label || "Listen") + '</button>'; }
+  function cb(i, id, label) { return '<label class="tick"><input type="checkbox" data-c="' + id + '"' + (W(i).c[id] ? " checked" : "") + '> <span>' + label + '</span></label>'; }
+  function recCard(id) {
+    var r = DATA.recordings[id]; if (!r) return "";
+    var link = r.url ? '<a class="btn ghost" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">Open the recording (new tab)</a>' : '<a class="btn ghost" href="' + esc(r.via) + '" target="_blank" rel="noopener noreferrer">Open your cahier (new tab)</a>';
+    return '<div class="rec"><p><b>' + esc(r.title) + '</b> <span class="chip">' + esc(r.level) + '</span> <span class="chip">Real human voices</span></p><p class="small">' + esc(r.source) + '. You play the whole recording on its own page.</p>' + link + (r.url ? "" : '<p class="small note">' + esc(r.viaNote) + '</p>') + '</div>';
+  }
+  function okSpan(t) { return '<span class="ok">Correct. ' + esc(t || "") + '</span>'; }
+  function noSpan(t) { return '<span class="no">' + esc(t) + '</span>'; }
+  function fbMcq(st, item) {
+    if (!st || st.ok === undefined) return "";
+    if (st.ok) return okSpan(item.proof || item.why || "");
+    return noSpan(st.tries >= 2 ? "Not yet. The answer: " + item.options[0] + " " + (item.why || item.proof || "") : "Not yet. Listen or read again, then try once more.");
+  }
+  function fbTxt(st, rights) {
+    if (!st || st.ok === undefined) return "";
+    if (st.ok) return okSpan("");
+    var h = st.res === "caps" ? noSpan("Almost. Check your capital letters.") : noSpan("Not yet. Try again.");
+    if (st.tries >= 2) h += ' <details class="ans"><summary>Show the answer</summary><p>' + esc(rights[0]) + '</p></details>';
+    return h;
+  }
+  function mcq(i, qid, item, seed) {
+    var st = W(i).q[qid] || {}, name = "d" + i + "-" + qid, ord = order(seed, item.options.length);
+    var opts = ord.map(function (k) { return '<label class="opt"><input type="radio" name="' + name + '" id="' + name + "-" + k + '" value="' + k + '"' + (st.val === k ? " checked" : "") + '> <span>' + esc(item.options[k]) + '</span></label>'; }).join("");
+    return '<fieldset class="q"><legend>' + esc(item.q) + '</legend>' + opts + '<div class="row"><button type="button" class="btn sm" data-check="mcq" data-q="' + qid + '">Check</button></div><div class="fb" id="fb-' + name + '" aria-live="polite">' + fbMcq(st, item) + '</div></fieldset>';
+  }
+  function txt(i, qid, label, rights, before) {
+    var st = W(i).q[qid] || {}, id = "d" + i + "-" + qid;
+    return '<div class="q"><label for="' + id + '">' + label + '</label><div class="row">' + (before || "") + '<input type="text" id="' + id + '" data-qin="' + qid + '" value="' + esc(st.val || "") + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="en"><button type="button" class="btn sm" data-check="txt" data-q="' + qid + '">Check</button></div><div class="fb" id="fb-' + id + '" aria-live="polite">' + fbTxt(st, rights) + '</div></div>';
+  }
+  function section(i, num, min, action, body, fr) {
+    var r = W(i).r[num];
+    var rate = '<div class="rate" role="group" aria-label="How was section ' + num + '?"><span>How was it?</span>' + ["easy", "right", "hard"].map(function (v) { return '<button type="button" data-rate="' + v + '" data-sec="' + num + '" aria-pressed="' + (r === v ? "true" : "false") + '">' + (v === "easy" ? "Easy" : v === "right" ? "Right" : "Hard") + '</button>'; }).join("") + '</div>';
+    return '<section class="act" aria-labelledby="sec' + num + '"><div class="act-h"><span class="num" aria-hidden="true">' + num + '</span><h3 id="sec' + num + '">Section ' + num + ' · ' + SECTION_NAMES[num] + '</h3><span class="chip">' + min + ' min</span></div><p class="action"><b>Action:</b> ' + action + '</p>' + body + '<details class="fr"><summary>Aide en français</summary><div lang="fr">' + fr + '</div></details>' + rate + '</section>';
+  }
+
+  /* ---------- one day ---------- */
+  function renderDay(i) {
+    var d = D[i], w = W(i), h = "", k;
+    Q = {};
+    if (w.x === undefined) { var onPlan = openDay === null && i === S.pointer && !S.done; w.x = onPlan ? (S.extra || []).slice(0, 3) : []; w.st = !!(onPlan && S.stretch); save(); }
+    var minutes = d.drill ? "about 23 minutes" : "about 20 minutes";
+    h += '<div class="ticket"><div class="stub"><span class="lbl">Day</span><span class="big">' + String(d.n).padStart(2, "0") + '</span><span class="of">of ' + D.length + '</span></div><div class="pass"><h2 id="day-title" tabindex="-1">' + esc(d.title) + '</h2><div class="meta"><span class="chip">' + esc(d.tense) + '</span><span class="chip">' + minutes + '</span><span class="chip">' + esc(niceDate(todayISO())) + '</span></div>' + (openDay !== null ? '<p class="small">You opened this day from the list. <button type="button" class="btn sm ghost" data-act="back">Back to today</button></p>' : "") + '</div></div>';
+    h += '<p class="why"><b>Why this day:</b> ' + esc(d.why) + '</p>';
+    h += '<p class="small noprint">Voice speed for the synthetic voice: <button type="button" class="btn sm ghost" data-act="speed" aria-pressed="' + (S.slow ? "true" : "false") + '">' + (S.slow ? "Slow (on)" : "Normal (on)") + '</button> <span id="toast" role="status"></span></p>';
+
+    /* 1 phrases */
+    var b1 = '<p class="synth">Synthetic voice from your device. It is not a human recording.</p><ol class="phr">' + d.phrases.map(function (p) { return '<li><span class="en">' + esc(p[0]) + '</span>' + sayBtn(p[0]) + '</li>'; }).join("") + '</ol>';
+    var f1 = '<p>' + DATA.fr.phrases + '</p><ol>' + d.phrases.map(function (p) { return '<li>' + esc(p[1]) + '</li>'; }).join("") + '</ol>';
+    h += section(i, 1, 3, "Press Listen, then say each phrase aloud, twice.", b1, f1);
+
+    /* 2 listening */
+    var L = d.listening;
+    L.questions.forEach(function (it, n) { Q["L" + n] = { kind: "mcq", item: it, label: "Listening" }; });
+    var b2 = recCard(L.rec) + '<ol><li>First listening, no text. ' + esc(L.gist.q) + '</li><li>Second listening. Say each answer aloud, then choose and press Check.</li></ol><details class="ans"><summary>Show the answer to question 1</summary><p>' + esc(L.gist.a) + '</p></details>' + L.questions.map(function (it, n) { return mcq(i, "L" + n, it, d.n * 31 + n); }).join("");
+    h += section(i, 2, 4, "Open the recording in a new tab. Play all of it, two times. Answer the questions.", b2, '<p>' + DATA.fr.listening + '</p>');
+
+    /* 3 shadowing (human recording only) */
+    var b3 = recCard(d.shadow.rec) + '<p class="human">Human recording only. No synthetic voice in this section.</p><p class="small">Find each line in the recording. "Line" = a speaker turn in the page transcript (line 1 = the first speaker). "Paragraph" = a paragraph of a talk. There are no time codes.</p><ol class="lines">' + d.shadow.lines.map(function (l, n) { return '<li><span class="ref">' + esc(l.ref) + '</span><span class="en">' + esc(l.text) + '</span><span class="ticks">' + cb(i, "e" + n, "Echo, twice") + cb(i, "s" + n, "Shadowing, once") + '</span></li>'; }).join("") + '</ol>';
+    h += section(i, 3, 3, "Echo: listen, pause, repeat word for word, twice. Shadowing: play again and speak with the voice.", b3, '<p>' + DATA.fr.shadow + '</p>');
+
+    /* 4 dictation */
+    var b4 = '<p class="synth">Synthetic voice from your device. It is not a human recording.</p>';
+    d.dictation.forEach(function (t, n) {
+      var rights = Array.isArray(t) ? t : [t];
+      Q["D" + n] = { kind: "txt", rights: rights, label: "Dictation " + (n + 1) };
+      b4 += txt(i, "D" + n, "Sentence " + (n + 1) + ": write what you hear", rights, sayBtn(rights[0], "Play " + (n + 1)));
+    });
+    h += section(i, 4, 3, "Press Play, write the sentence, press Check. 3 sentences.", b4, '<p>' + DATA.fr.dictation + '</p>');
+
+    /* 5 pairs */
+    var b5 = '<p class="small">= same meaning · → same word family. Synthetic voice.</p><ul class="pairs" id="pairs">' + d.pairs.map(function (p) { return '<li><span><b>' + esc(p[0]) + '</b></span>' + sayBtn(p[0]) + '<span class="sign">' + (p[1] === "=" ? "=" : "→") + '</span><span class="cov"><b>' + esc(p[2]) + '</b></span>' + sayBtn(p[2]) + '</li>'; }).join("") + '</ul><div><button type="button" class="btn sm ghost" data-act="cover" aria-pressed="false">Test me: hide the second word</button></div>';
+    h += section(i, 5, 2, "Read each pair aloud. Then press Test me and find the second word from memory.", b5, '<p>' + DATA.fr.pairs + '</p>');
+
+    /* 6 my mistakes (+ extra drill, + tense drill) */
+    var items = d.mistakes.map(function (x, n) { return { id: "M" + n, m: x.m, wrong: x.wrong, right: x.right }; });
+    (w.x || []).forEach(function (m, n) { var b = DATA.mistakes[m]; if (b) items.push({ id: "X" + n, m: m, wrong: b.wrong, right: b.right, extra: true }); });
+    var b6 = "", f6 = '<p>' + DATA.fr.mistakes + '</p><ul>', seen = {};
+    items.forEach(function (it) {
+      var b = DATA.mistakes[it.m];
+      Q[it.id] = { kind: "txt", rights: it.right, m: it.m, label: "Fix: " + it.wrong };
+      b6 += '<div class="fix' + (it.extra ? " extra" : "") + '">' + (it.extra ? '<p><span class="chip warn">Extra drill from last time</span></p>' : "") + '<p class="rule"><b>Rule:</b> ' + esc(b.rule) + '</p><p class="wrong"><span class="tag">Not correct</span>' + esc(it.wrong) + '</p>' + txt(i, it.id, "Write the correct sentence", it.right) + '</div>';
+      if (!seen[it.m]) { seen[it.m] = 1; f6 += '<li>' + esc(b.fr) + '</li>'; }
+    });
+    f6 += '</ul>';
+    if (d.drill) {
+      d.drill.items.forEach(function (it, n) { Q["T" + n] = { kind: "mcq", item: it, label: "Drill" }; });
+      b6 += '<div class="drill"><h4>' + esc(d.drill.title) + '</h4><p class="explain"><b>First, the rule.</b> ' + esc(d.drill.intro) + '</p>' + d.drill.items.map(function (it, n) { return mcq(i, "T" + n, it, d.n * 17 + n + 5); }).join("") + '</div>';
+      f6 += '<p>' + esc(d.drill.fr) + '</p>';
+    }
+    h += section(i, 6, d.drill ? 6 : 3, "Read the rule. Write the full correct sentence. Press Check." + (d.drill ? " Then do the tense drill." : ""), b6, f6);
+
+    /* 7 speaking */
+    var sp = d.speaking;
+    var b7 = '<p class="explain"><b>First, the rule.</b> ' + esc(d.explain) + '</p><p class="task">' + esc(sp.task) + '</p>' + (w.st ? '<p class="task stretch"><span class="chip warn">Stretch question</span> ' + esc(sp.stretch) + '</p>' : "") + '<label for="sp' + i + '"><b>Then write 3 sentences.</b> Stephen reads them.</label><textarea id="sp' + i + '" data-f="sp" rows="4" lang="en">' + esc(w.f.sp || "") + '</textarea><details class="ans"><summary>Show a model</summary><p>' + esc(sp.model) + '</p></details><fieldset class="selfcheck"><legend>Self-check</legend>' + sp.checks.map(function (c, n) { return cb(i, "k" + n, esc(c)); }).join("") + '</fieldset>';
+    h += section(i, 7, 2, "Read the rule. Speak first, aloud, without reading. Then write 3 sentences and tick the self-check.", b7, '<p>' + DATA.fr.speaking + '</p><p>' + esc(d.frTask) + '</p>');
+
+    /* end of day */
+    h += '<section class="finish" aria-labelledby="fin"><h3 id="fin">End of Day ' + d.n + '</h3><p class="hw"><b>Homework:</b> ' + esc(d.homework) + '</p><label for="nt' + i + '">A note or a question for Stephen (optional)</label><textarea id="nt' + i + '" data-f="note" rows="2">' + esc(w.f.note || "") + '</textarea><div><button type="button" class="btn big" data-act="finish">Finish Day ' + d.n + '</button></div><div class="fb" id="finish-fb" aria-live="polite"></div><p class="small">Nothing is sent automatically. After this, you choose: email your answers to Stephen, or download them.</p></section>';
+    return h;
+  }
+
+  /* ---------- text export ---------- */
+  function mark(st) { return !st || st.first === undefined ? "[no answer]" : st.first ? "[right first time]" : st.ok ? "[right after a retry]" : "[not right yet]"; }
+  function dayText(i, sum) {
+    var d = D[i], w = W(i), L = [];
+    L.push("HAWA · DAILY PRACTICE · Fluency Blocks");
+    L.push("Day " + d.n + " · " + d.title + " · " + d.tense);
+    L.push("Date: " + niceDate(todayISO()));
+    if (sum) L.push("Result: " + sum.hard + " hard, " + sum.easy + " easy, " + sum.errors + " errors. Next step: " + DECISION[sum.decision] + ".");
+    L.push(""); L.push("RATINGS");
+    [1, 2, 3, 4, 5, 6, 7].forEach(function (n) { L.push("  " + n + ". " + SECTION_NAMES[n] + ": " + (w.r[n] || "not rated")); });
+    L.push(""); L.push("ANSWERS");
+    Object.keys(Q).forEach(function (k) {
+      var q = Q[k], st = w.q[k];
+      if (q.kind === "mcq") L.push("  " + q.label + " · " + q.item.q + " -> " + (st && st.val !== undefined ? q.item.options[st.val] : "") + " " + mark(st));
+      else L.push("  " + q.label + " -> " + (st && st.val ? st.val : "") + " " + mark(st));
+    });
+    L.push(""); L.push("SHADOWING");
+    d.shadow.lines.forEach(function (l, n) { L.push("  " + l.ref + ": echo " + (w.c["e" + n] ? "done" : "not done") + ", shadowing " + (w.c["s" + n] ? "done" : "not done")); });
+    L.push(""); L.push("SPEAKING · my sentences"); L.push("  " + (w.f.sp || "(nothing written)"));
+    L.push("  Self-check: " + d.speaking.checks.filter(function (c, n) { return w.c["k" + n]; }).length + " of " + d.speaking.checks.length + " ticked");
+    L.push(""); L.push("NOTE FOR STEPHEN"); L.push("  " + (w.f.note || "(none)"));
+    return L.join("\n");
+  }
+  function stats() {
+    var doneSet = {}, dates = {};
+    S.history.forEach(function (h) { dates[h.date] = 1; if (h.decision !== "repeat") doneSet[h.day] = 1; });
+    var streak = 0, d = new Date();
+    if (!dates[todayISO()]) d.setDate(d.getDate() - 1);
+    for (; ;) { var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); if (dates[iso]) { streak++; d.setDate(d.getDate() - 1); } else break; }
+    var keys = Object.keys(DATA.mistakes), fixed = keys.filter(function (m) { var t = S.tally[m]; return t && t.ok >= 2 && t.last; }).length;
+    return { done: Object.keys(doneSet).length, doneSet: doneSet, streak: streak, fixed: fixed, total: keys.length };
+  }
+  function allText() {
+    var st = stats(), L = [];
+    L.push("HAWA · DAILY PRACTICE · ALL PROGRESS · Fluency Blocks");
+    L.push("Downloaded: " + niceDate(todayISO()) + " · page version " + DATA.version.number + " (" + DATA.version.date + ")");
+    L.push("Days done: " + st.done + " of " + D.length + " · streak: " + st.streak + " day(s) · mistakes fixed: " + st.fixed + " of " + st.total);
+    L.push(""); L.push("HISTORY");
+    if (!S.history.length) L.push("  (no day finished yet)");
+    S.history.forEach(function (h) { L.push("  " + h.date + " · Day " + h.day + " · " + h.hard + " hard, " + h.easy + " easy, " + h.errors + " errors · " + DECISION[h.decision]); });
+    L.push(""); L.push("MY MISTAKES");
+    Object.keys(DATA.mistakes).forEach(function (m) { var t = S.tally[m] || { ok: 0, ko: 0 }; L.push("  " + DATA.mistakes[m].label + " · right first time: " + t.ok + " · wrong first time: " + t.ko); });
+    S.archive.forEach(function (a) { L.push(""); L.push("------------------------------------------------------------"); L.push(a.text); });
+    return L.join("\n");
+  }
+
+  /* ---------- finish a day: ratings + errors choose the next day ---------- */
+  function decide(hard, easy, errors) { var R = DATA.adapt; if (hard >= R.repeatHard || errors >= R.repeatErrors) return "repeat"; if (hard >= 1 || errors >= R.drillErrors) return "drill"; if (easy >= R.upEasy && errors <= R.upErrors) return "up"; return "next"; }
+  function pickExtra(missed) {
+    if (missed.length) return missed.slice(0, 3);
+    var worst = Object.keys(S.tally).filter(function (m) { return S.tally[m].ko > 0; }).sort(function (a, b) { return S.tally[b].ko - S.tally[a].ko; });
+    return worst.length ? worst.slice(0, 2) : ["m1", "m2"];
+  }
+  function finish() {
+    var i = curIdx(), d = D[i], w = W(i), fb = $("#finish-fb");
+    var missing = [1, 2, 3, 4, 5, 6, 7].filter(function (n) { return !w.r[n]; });
+    if (missing.length) { fb.innerHTML = noSpan("Rate each section first: Easy, Right or Hard. Missing: section " + missing.join(", ") + "."); return; }
+    var wrong = 0, skipped = 0, missed = [];
+    Object.keys(Q).forEach(function (k) {
+      var st = w.q[k], bad = !st || st.first !== true;
+      if (!st || st.first === undefined) skipped++; else if (st.first === false) wrong++;
+      if (bad && Q[k].m && missed.indexOf(Q[k].m) < 0) missed.push(Q[k].m);
+    });
+    var errors = wrong + skipped, vals = Object.keys(w.r).map(function (k) { return w.r[k]; });
+    var hard = vals.filter(function (v) { return v === "hard"; }).length, easy = vals.filter(function (v) { return v === "easy"; }).length;
+    var decision = decide(hard, easy, errors), date = todayISO();
+    S.archive.push({ day: d.n, date: date, text: dayText(i, { hard: hard, easy: easy, errors: errors, decision: decision }) });
+    var onPlan = (i === S.pointer && !S.done && openDay === null), next = S.pointer, fin = false;
+    if (onPlan) {
+      if (decision === "repeat") next = i; else if (i >= LAST) { fin = true; S.done = true; next = LAST; } else next = i + 1;
+      S.pointer = next;
+      S.extra = (decision === "drill" || decision === "repeat") ? pickExtra(missed) : [];
+      S.stretch = decision === "up";
+    }
+    S.history.push({ day: d.n, date: date, hard: hard, easy: easy, errors: errors, decision: decision });
+    S.last = { day: d.n, date: date, decision: decision, hard: hard, easy: easy, errors: errors, extra: onPlan ? S.extra.slice() : [], next: next, fin: fin, onPlan: onPlan };
+    delete S.work[i];
+    if (onPlan && S.work[next]) { delete S.work[next].x; delete S.work[next].st; }
+    S.goOn = null; openDay = null; view = "today"; save(); render();
+    window.scrollTo(0, 0); var t = $("#result-title"); if (t) t.focus();
+  }
+
+  /* ---------- views ---------- */
+  function sendBox(day) {
+    var a = null; for (var k = S.archive.length - 1; k >= 0; k--) if (S.archive[k].day === day) { a = S.archive[k]; break; }
+    var text = a ? a.text : "";
+    return '<div class="row"><button type="button" class="btn hib" data-act="email" data-day="' + day + '">Copy my answers and open an email to Stephen</button><button type="button" class="btn ghost" data-act="download">Download all my progress (.txt)</button></div><p class="small">Email: <a href="mailto:' + esc(DATA.email) + '">' + esc(DATA.email) + '</a>. Nothing is sent automatically: you paste, then you press Send.</p><div class="fb" id="send-fb" aria-live="polite"></div><label for="export-day">Your answers for Day ' + day + ' (you can also copy them here)</label><textarea id="export-day" class="export" rows="8" readonly>' + esc(text) + '</textarea>';
+  }
+  function resultCard() {
+    var L = S.last, d = D[L.day - 1], msg;
+    if (!L.onPlan) msg = "This was extra practice. Your plan does not change.";
+    else if (L.fin) msg = "You finished the 12 days. Tell Stephen: he adds new days to this page.";
+    else if (L.decision === "repeat") msg = "Next time: Day " + L.day + " again. 3 or more sections were hard, or there were 6 or more errors. A second try makes it stay.";
+    else if (L.decision === "drill") msg = "Next: Day " + (L.next + 1) + ", with an extra drill in section 6 on: " + L.extra.map(function (m) { return DATA.mistakes[m] ? DATA.mistakes[m].label : m; }).join("; ") + ".";
+    else if (L.decision === "up") msg = "Next: Day " + (L.next + 1) + ", with one stretch question. This day was easy for you.";
+    else msg = "Next: Day " + (L.next + 1) + ".";
+    var h = '<section class="card"><h2 id="result-title" tabindex="-1">Day ' + L.day + ' done. Well done, Isabelle.</h2><p><span class="chip">' + L.hard + ' hard</span> <span class="chip">' + L.easy + ' easy</span> <span class="chip">' + L.errors + ' errors</span></p><p class="why"><b>What happens next:</b> ' + esc(msg) + '</p><p class="hw"><b>Homework:</b> ' + esc(d.homework) + '</p>' + sendBox(L.day);
+    if (L.onPlan && !L.fin) h += '<p>Come back tomorrow for the next day. One day a day keeps your streak.</p><div><button type="button" class="btn ghost" data-act="goon">Start the next day now</button></div>';
+    return h + '</section>';
+  }
+  function viewToday() {
+    var t = todayISO();
+    if (openDay === null && S.last && S.last.date === t && S.goOn !== t) return resultCard();
+    if (openDay === null && S.done) return '<section class="card"><h2>All 12 days are done</h2><p>You finished the bank. Tell Stephen: he adds new days to this page. Until then, open any day in "All 12 days" and do it again.</p><div class="row"><button type="button" class="btn" data-view-go="days">Open the list of days</button><button type="button" class="btn ghost" data-act="download">Download all my progress (.txt)</button></div><div class="fb" id="send-fb" aria-live="polite"></div></section>';
+    return renderDay(curIdx());
+  }
+  function viewDays() {
+    var st = stats(), h = '<section class="panel"><h2>All 12 days</h2><p>Your plan follows your tenses in order. "Today" picks the right day for you. Here you can open any day again.</p></section><div class="daylist">';
+    D.forEach(function (d, i) {
+      var times = S.history.filter(function (x) { return x.day === d.n; }).length, isNext = (i === S.pointer && !S.done);
+      var rec = DATA.recordings[d.listening.rec];
+      h += '<section class="card daycard"><span class="num" aria-hidden="true">' + d.n + '</span><div class="body"><h3>Day ' + d.n + ' · ' + esc(d.title) + '</h3><p><span class="chip">' + esc(d.tense) + '</span> ' + (isNext ? '<span class="chip warn">Your next day</span> ' : "") + (times ? '<span class="chip">Done ' + times + ' time' + (times > 1 ? "s" : "") + '</span>' : "") + '</p><p class="small">Recording: ' + esc(rec.title) + ' (' + esc(rec.level) + ')</p><p class="small">' + esc(d.why) + '</p><button type="button" class="btn sm ghost" data-act="open" data-day="' + i + '">Open Day ' + d.n + '</button></div></section>';
+    });
+    return h + '</div>';
+  }
+  function viewProgress() {
+    var st = stats(), h = '<section class="panel"><h2>My progress</h2><div class="tiles"><div class="tile"><span class="n">' + st.done + ' / ' + D.length + '</span><span class="l">days done</span></div><div class="tile"><span class="n">' + st.streak + '</span><span class="l">day' + (st.streak === 1 ? "" : "s") + ' in a row</span></div><div class="tile"><span class="n">' + st.fixed + ' / ' + st.total + '</span><span class="l">mistakes fixed</span></div></div><ol class="track" aria-label="The 12 days">';
+    D.forEach(function (d, i) { h += '<li class="' + (st.doneSet[d.n] ? "done" : (i === S.pointer && !S.done ? "next" : "")) + '"><span>' + d.n + '</span></li>'; });
+    h += '</ol><p class="small">A mistake is fixed when you correct it right the first time on two different tries, and your last try was right.</p><div class="row"><button type="button" class="btn" data-act="download">Download all my progress (.txt)</button><button type="button" class="btn ghost" data-act="print">Print / PDF</button></div><div class="fb" id="send-fb" aria-live="polite"></div><p class="small">Your answers stay on this device, in this browser. Nothing is sent automatically.</p></section>';
+    h += '<section class="panel"><h3>My days</h3>';
+    if (!S.history.length) h += '<p>No day finished yet. Start with "Today".</p>';
+    else { h += '<div class="tablebox"><table><thead><tr><th>Date</th><th>Day</th><th>Hard</th><th>Errors</th><th>Next step</th></tr></thead><tbody>' + S.history.map(function (x) { return '<tr><td>' + esc(x.date) + '</td><td>' + x.day + '</td><td>' + x.hard + '</td><td>' + x.errors + '</td><td>' + DECISION[x.decision] + '</td></tr>'; }).join("") + '</tbody></table></div>'; }
+    h += '</section><section class="panel"><h3>My mistakes</h3><ul class="mlist">' + Object.keys(DATA.mistakes).map(function (m) { var t = S.tally[m], fixed = t && t.ok >= 2 && t.last; return '<li><span>' + esc(DATA.mistakes[m].label) + '</span><span class="chip ' + (fixed ? "st-fixed" : t ? "st-work" : "") + '">' + (fixed ? "Fixed" : t ? "In progress · " + t.ok + " right, " + t.ko + " wrong" : "Not seen yet") + '</span></li>'; }).join("") + '</ul></section>';
+    h += '<section class="panel noprint"><h3>Start again</h3><p class="small">This erases all your answers on this device. Download your progress first.</p><div><button type="button" class="btn ghost" data-act="reset">' + (resetArmed ? "Press again to erase everything" : "Reset my progress") + '</button></div></section>';
+    return h;
+  }
+  function viewAdapt() {
+    return '<section class="panel"><h2>How this adapts</h2><p>After each section you press Easy, Right or Hard. At the end of the day, the page counts your Hard ratings and your errors, then it chooses your next day.</p><ol>' + DATA.adaptLines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join("") + '</ol><p class="small">An error = a wrong first try in section 2 (listening), section 4 (dictation) or section 6 (my mistakes and the tense drill). A question with no answer counts as an error.</p><details class="fr"><summary>Aide en français</summary><div lang="fr"><p>' + esc(DATA.fr.adapt) + '</p></div></details></section><section class="panel"><h3>How we work in class</h3><p>' + esc(DATA.profile.classMethod) + '</p><details class="fr"><summary>Aide en français</summary><div lang="fr"><p>' + esc(DATA.profile.classMethodFr) + '</p></div></details></section>';
+  }
+  function viewVersion() {
+    var used = {};
+    D.forEach(function (d) { [d.listening.rec, d.shadow.rec].forEach(function (r) { (used[r] = used[r] || {})[d.n] = 1; }); });
+    return '<section class="panel"><h2>Version and changes</h2><p><span class="chip">Version ' + esc(DATA.version.number) + '</span> <span class="chip">' + esc(DATA.version.date) + '</span></p><ul>' + DATA.version.changes.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join("") + '</ul></section><section class="panel"><h3>Real recordings on this page</h3><div class="tablebox"><table><thead><tr><th>Recording</th><th>Level</th><th>Days</th><th>Link</th></tr></thead><tbody>' + Object.keys(DATA.recordings).map(function (k) { var r = DATA.recordings[k]; return '<tr><td>' + esc(r.title) + '</td><td>' + esc(r.level) + '</td><td>' + Object.keys(used[k] || {}).join(", ") + '</td><td>' + (r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">Open</a>' : "To be linked") + '</td></tr>'; }).join("") + '</tbody></table></div><p class="small">All recordings are human voices on public British Council LearnEnglish pages. The synthetic voice is used only for phrases, word pairs and dictation.</p></section><section class="panel"><h3>For Stephen: how to edit</h3><p class="small">All content sits in one block at the top of the script, marked DATA BLOCK: profile, version, adaptation numbers, recordings, mistakes, days. To add a day, copy one day object and change the text. To add a recording, add one entry in recordings with its page URL. Then add a line to the changelog.</p></section>';
+  }
+  function render() {
+    $$(".tabs button").forEach(function (b) { b.setAttribute("aria-current", b.dataset.view === view ? "page" : "false"); });
+    var m = $("#main");
+    m.innerHTML = view === "today" ? viewToday() : view === "days" ? viewDays() : view === "progress" ? viewProgress() : view === "adapt" ? viewAdapt() : viewVersion();
+  }
+  function header() {
+    var p = DATA.profile;
+    $("#today-date").textContent = niceDate(todayISO());
+    $("#goal").innerHTML = '<p><b>Your goal:</b> ' + esc(p.goal) + '</p><p><b>Now:</b> ' + esc(p.now) + '</p><ul class="method" aria-label="Stephen\'s method">' + p.method.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul><details class="fr"><summary>Aide en français</summary><div lang="fr"><p>' + esc(p.goalFr) + '</p></div></details>';
+    $("#footer").innerHTML = '<p>Fluency Blocks · Stephen J. Blackman · Daily practice written for Isabelle · Salt Lake City trip · Version ' + esc(DATA.version.number) + ', ' + esc(DATA.version.date) + '. Your answers stay on this device. Nothing is sent automatically.</p>';
+  }
+
+  /* ---------- copy, email, download ---------- */
+  function copyText(text, done) {
+    function fallback() { var ok = false; try { var ta = $("#export-day") || document.createElement("textarea"); if (!ta.parentNode) { ta.value = text; document.body.appendChild(ta); } ta.focus(); ta.select(); ok = document.execCommand("copy"); if (ta.id !== "export-day") ta.remove(); } catch (e) { } done(ok); }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function () { done(true); }, fallback); return; } } catch (e) { }
+    fallback();
+  }
+  function emailDay(day) {
+    var a = null; for (var k = S.archive.length - 1; k >= 0; k--) if (S.archive[k].day === day) { a = S.archive[k]; break; }
+    var text = a ? a.text : "", fb = $("#send-fb");
+    copyText(text, function (ok) {
+      if (fb) fb.innerHTML = ok ? '<span class="ok">Copied. Your email app opens now. Paste the text, then press Send.</span>' : noSpan("The copy did not work. Select the text in the box below, copy it, and paste it in an email to " + DATA.email + ".");
+      var href = "mailto:" + DATA.email + "?subject=" + encodeURIComponent("Isabelle · Salt Lake City · Day " + day + " answers") + "&body=" + encodeURIComponent("Hello Stephen,\n\nHere are my answers for Day " + day + ".\n\n[Paste here]\n\nIsabelle");
+      try { window.location.href = href; } catch (e) { }
+    });
+  }
+  function download() {
+    var text = allText(), fb = $("#send-fb"), ok = false;
+    try { var b = new Blob([text], { type: "text/plain;charset=utf-8" }), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "hawa-progress-" + todayISO() + ".txt"; document.body.appendChild(a); a.click(); a.remove(); ok = true; } catch (e) { }
+    if (fb) fb.innerHTML = '<span class="ok">' + (ok ? "Your file hawa-progress-" + todayISO() + ".txt is in your downloads. " : "") + 'If no file appears, copy the text below.</span><textarea class="export" rows="8" readonly aria-label="All my progress as text">' + esc(text) + '</textarea>';
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("button,[data-view-go],.cov") : null; if (!t) return;
+    var i = curIdx(), w, q, st, name, fb;
+    if (t.dataset.view) { view = t.dataset.view; resetArmed = false; if (view === "today") openDay = null; render(); return; }
+    if (t.dataset.viewGo) { view = t.dataset.viewGo; render(); return; }
+    if (t.dataset.say !== undefined) { speak(t.dataset.say); return; }
+    if (t.classList.contains("cov")) { t.classList.add("show"); return; }
+    if (t.dataset.rate) { w = W(i); w.r[t.dataset.sec] = t.dataset.rate; $$("button", t.parentNode).forEach(function (b) { b.setAttribute("aria-pressed", b === t ? "true" : "false"); }); save(); return; }
+    if (t.dataset.check) {
+      w = W(i); q = Q[t.dataset.q]; if (!q) return; name = "d" + i + "-" + t.dataset.q; fb = document.getElementById("fb-" + name); st = w.q[t.dataset.q] || (w.q[t.dataset.q] = {});
+      if (q.kind === "mcq") {
+        var pick = $('input[name="' + name + '"]:checked'); if (!pick) { fb.innerHTML = noSpan("Choose an answer first."); return; }
+        st.val = +pick.value; st.ok = st.val === 0; st.tries = (st.tries || 0) + 1; if (st.first === undefined) st.first = st.ok;
+        fb.innerHTML = fbMcq(st, q.item);
+      } else {
+        var inp = document.getElementById(name), res = judge(inp.value, q.rights); if (res === "empty") { fb.innerHTML = noSpan("Write your answer first."); return; }
+        st.val = inp.value; st.res = res; st.ok = res === "ok"; st.tries = (st.tries || 0) + 1;
+        if (st.first === undefined) { st.first = st.ok; if (q.m) { var ta = S.tally[q.m] || (S.tally[q.m] = { ok: 0, ko: 0, last: false }); if (st.ok) ta.ok++; else ta.ko++; ta.last = st.ok; } }
+        else if (q.m && st.ok && S.tally[q.m]) S.tally[q.m].last = true;
+        fb.innerHTML = fbTxt(st, q.rights);
+      }
+      save(); return;
+    }
+    switch (t.dataset.act) {
+      case "finish": finish(); break;
+      case "goon": S.goOn = todayISO(); save(); render(); window.scrollTo(0, 0); break;
+      case "open": openDay = +t.dataset.day; view = "today"; render(); window.scrollTo(0, 0); var h = $("#day-title"); if (h) h.focus(); break;
+      case "back": openDay = null; render(); window.scrollTo(0, 0); break;
+      case "speed": S.slow = !S.slow; t.setAttribute("aria-pressed", S.slow ? "true" : "false"); t.textContent = S.slow ? "Slow (on)" : "Normal (on)"; save(); break;
+      case "cover": var ul = $("#pairs"), on = !ul.classList.contains("cover"); ul.classList.toggle("cover", on); $$(".cov", ul).forEach(function (c) { c.classList.remove("show"); }); t.setAttribute("aria-pressed", on ? "true" : "false"); t.textContent = on ? "Show the second word again" : "Test me: hide the second word"; break;
+      case "email": emailDay(+t.dataset.day); break;
+      case "download": download(); break;
+      case "print": try { window.print(); } catch (err) { } break;
+      case "reset": if (!resetArmed) { resetArmed = true; render(); } else { resetArmed = false; try { localStorage.removeItem(DATA.storageKey); } catch (err) { } S = blank(); openDay = null; view = "today"; save(); render(); } break;
+    }
+  });
+  document.addEventListener("input", function (e) {
+    var t = e.target, w = W(curIdx());
+    if (t.dataset && t.dataset.f) { w.f[t.dataset.f] = t.value; saveSoon(); }
+    else if (t.dataset && t.dataset.qin) { (w.q[t.dataset.qin] || (w.q[t.dataset.qin] = {})).val = t.value; saveSoon(); }
+  });
+  document.addEventListener("change", function (e) {
+    var t = e.target; if (t.dataset && t.dataset.c) { W(curIdx()).c[t.dataset.c] = t.checked; save(); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.dataset && e.target.dataset.qin) { var b = $('button[data-check="txt"][data-q="' + e.target.dataset.qin + '"]'); if (b) { e.preventDefault(); b.click(); } }
+  });
+  var opened = [];
+  window.addEventListener("beforeprint", function () { opened = $$("details:not([open])"); opened.forEach(function (d) { d.open = true; }); });
+  window.addEventListener("afterprint", function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
+
+  header(); render();
+})();
+</script>
+</body>
+</html>
